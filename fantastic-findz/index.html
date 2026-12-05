@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fantastic Findz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: schnell, laut, Werkstatt – ein Schneidetisch für einen Fundstück-Kanal.
+   IDEA: Flohmarkt-Preisschilder – jeder Rohclip ist ein Fundstück mit gelbem Anhänger und Nummer.
+   PICTURE: die Arbeitsfläche selbst – Videokarten, Clip-Reihe mit Schildern, fertiges Video.
+   COLOUR and TYPE: Korallrot als Band, Tinte, Schild-Gelb als Akzent; Archivo Black + Inter.
+   LAYOUT: rotes Kopfband mit Zahlen, darunter Tabs und die Arbeitsfläche, auf dem Handy eine Spalte. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf8,#131015);--card:light-dark(#ffffff,#1e1a21);--ink:light-dark(#17131a,#f3eff5);
+--mute:light-dark(#6c6470,#a79fac);--line:light-dark(#e7e1e4,#332d37);--red:#ff4a3d;--redd:light-dark(#e23426,#ff6a5e);
+--tag:#ffd84d;--tagink:#1b1500;--ok:light-dark(#0f7a4a,#4fd496);--warn:light-dark(#a35b00,#ffb454)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Inter,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+button,input,textarea,select{font:inherit;color:inherit}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--red);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
+.logo{font-family:"Archivo Black";font-size:clamp(34px,6vw,52px);line-height:1;letter-spacing:-.01em}
+.logo small{display:block;font:500 15px Inter;opacity:.9;margin-top:6px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 28px}
+.stats div{font-size:13px;opacity:.92}.stats b{display:block;font:400 28px "Archivo Black";line-height:1.1}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;align-items:center;padding:8px max(4vw,16px);overflow-x:auto}
+.tab{border:0;background:none;padding:10px 14px;border-radius:999px;font-weight:600;cursor:pointer;min-height:44px;white-space:nowrap;color:var(--mute)}
+.tab.on{background:var(--ink);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 16px;min-height:44px;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ink{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.big{font-size:18px;padding:14px 26px;border-radius:14px}
+.btn.sm{min-height:36px;padding:6px 10px;font-size:14px;border-radius:9px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sp{flex:1}
+input[type=text],input[type=search],input[type=number],input[type=date],textarea,select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;width:100%}
+textarea{min-height:96px;resize:vertical}
+label.f{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:0 0 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.vc{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;text-align:left;padding:0}
+.vc:hover{border-color:var(--ink)}
+.th{aspect-ratio:16/10;background:#000 center/cover no-repeat;position:relative}
+.th .chip{position:absolute;left:10px;top:10px}
+.vc .bd{padding:12px 14px 14px;display:grid;gap:4px}
+.vc h3{font-size:19px}
+.meta{font-size:13px;color:var(--mute)}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--line);color:var(--ink)}
+.chip.open{background:var(--tag);color:var(--tagink)}.chip.done{background:var(--ok);color:#fff}.chip.arc{background:var(--ink);color:var(--bg)}
+.chip.used{background:var(--ok);color:#fff}.chip.work{background:var(--tag);color:var(--tagink)}.chip.free{background:var(--redd);color:#fff}
+.tags{color:var(--redd);font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.empty{border:2px dashed var(--line);border-radius:18px;padding:40px 20px;text-align:center;color:var(--mute)}
+.empty h3{color:var(--ink);font-size:24px;margin-bottom:8px}
+.ed{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.ed{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.panel h2{font-size:22px;margin-bottom:12px}
+.clips{display:grid;gap:12px}
+.cl{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;border:1px solid var(--line);border-radius:14px;padding:12px;position:relative;background:var(--bg)}
+.cl.off{opacity:.55}
+.cl .th{aspect-ratio:9/12;border-radius:10px;cursor:pointer}
+.cl .th::after{content:"";position:absolute;inset:auto auto 8px 8px;width:0;height:0;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;filter:drop-shadow(0 1px 2px #0008)}
+.pt{position:absolute;top:-8px;left:-8px;background:var(--tag);color:var(--tagink);font:400 15px "Archivo Black";padding:5px 10px 5px 18px;border-radius:4px 8px 8px 4px;transform:rotate(-6deg);box-shadow:0 2px 0 #0002;z-index:1}
+.pt::before{content:"";position:absolute;left:6px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--bg)}
+.cl .nm{font-weight:700;overflow-wrap:anywhere}
+.io{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.io input{padding:7px 9px}
+@media(max-width:520px){.cl{grid-template-columns:88px minmax(0,1fr)}}
+.res video{width:100%;max-height:70vh;background:#000;border-radius:12px;display:block}
+.txt{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}
+.txt .row{justify-content:space-between}
+.txt p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.banner{background:var(--tag);color:var(--tagink);padding:10px max(4vw,16px);font-size:14px;font-weight:600}
+.dlg{position:fixed;inset:0;background:#0009;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}
+.dlg>div{background:var(--card);color:var(--ink);border-radius:18px;padding:20px;width:min(720px,100%);max-height:92vh;overflow:auto}
+.dlg h2{font-size:24px;margin-bottom:10px}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:14px 0 6px}
+.bar i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:12px 0}
+.pick button{border:2px solid var(--line);border-radius:12px;padding:0;background:var(--bg);text-align:left;cursor:pointer;overflow:hidden}
+.pick button.on{border-color:var(--red)}
+.pick .th{aspect-ratio:9/11}.pick span{display:block;font-size:12px;padding:6px 8px;overflow-wrap:anywhere}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:30;font-weight:600;max-width:90vw;display:none}
+.hint{font-size:14px;color:var(--mute)}
+.lib .cl{grid-template-columns:96px minmax(0,1fr)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="logo">Fantastic Findz<small>Video-Datenbank &amp; Schneidetisch</small></div>
+  <div class="stats" id="stats"></div>
+</div></header>
+<div id="banner"></div>
+<nav><div class="wrap" id="nav"></div></nav>
+<main class="band"><div class="wrap" id="app"><p class="hint">Lädt…</p></div></main>
+<div id="dlg"></div>
+<div id="toast"></div>
+<input type="file" id="fRec" accept="video/*" capture="environment" hidden>
+<input type="file" id="fUp" accept="video/*" multiple hidden>
+<input type="file" id="fFinal" accept="video/*" hidden>
+<script>
+{
+const MAXB = 19.5*1024*1024;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const fmtT = s => { s = Math.max(0, +s || 0); const m = Math.floor(s/60); return m + ':' + (s%60).toFixed(1).padStart(4,'0'); };
+const fmtD = t => t ? new Date(t).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}) : '';
+const once = (el, ev, ms=20000) => new Promise((res, rej) => { const h = () => { clearTimeout(t); res(); }; const t = setTimeout(() => { el.removeEventListener(ev, h); rej(new Error('Zeitüberschreitung beim Video (' + ev + ')')); }, ms); el.addEventListener(ev, h, {once:true}); });
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const FMT = {'9:16':[1080,1920],'16:9':[1920,1080],'1:1':[1080,1080]};
+
+let db=null, assets=null, sample=null, dl=null, imgLimit=0;
+let videos={}, clips={}, loaded=false;
+const urls={}, dirty={}, timers={}, chains={}, seqs={};
+let view={name:'list', tab:'offen', q:''}, libFilter='alle', libQ='', pendingRender=false, AC=null;
+
+// ---------- persistence ----------
+function save(col, id, now){
+  const map = col==='videos'?videos:clips; dirty[id]=true;
+  clearTimeout(timers[id]); const my = seqs[id] = (seqs[id]||0)+1;
+  timers[id] = setTimeout(() => {
+    chains[id] = (chains[id]||Promise.resolve()).then(async () => {
+      if(!db || !map[id]) return;
+      try{ await db.collection(col).doc(id).set(JSON.parse(JSON.stringify(map[id]))); }
+      catch(e){ toast(e.code==='quota_exceeded' ? 'Datenbank voll – bitte alte Rohclips löschen.' : 'Speichern fehlgeschlagen: ' + (e.message||e.code)); }
+    }).finally(() => { if(seqs[id]===my) delete dirty[id]; });
+  }, now?0:600);
+}
+async function remove(col, id){ const map = col==='videos'?videos:clips; delete map[id]; if(db) try{ await db.collection(col).doc(id).delete(); }catch(e){ toast('Löschen fehlgeschlagen'); } }
+function listen(col){
+  const map = col==='videos'?videos:clips;
+  const t = setTimeout(() => { if(!loaded){ banner('Die Datenbank antwortet noch nicht – Änderungen werden gespeichert, sobald sie erreichbar ist.'); render(); } }, 10000);
+  db.collection(col).onSnapshot(snap => {
+    if(!snap.metadata.fromCache){ clearTimeout(t); }
+    for(const ch of snap.docChanges()){
+      const id = ch.doc.id; if(dirty[id]) continue;
+      if(ch.type==='removed') delete map[id]; else map[id] = structuredClone(ch.doc.data());
+    }
+    loaded = true; render();
+  }, e => { clearTimeout(t); banner('Datenbank nicht erreichbar (' + e.code + '). Änderungen gehen beim Schließen verloren.'); render(); });
+}
+function banner(t){ $('#banner').innerHTML = t ? '<div class="banner">'+esc(t)+'</div>' : ''; }
+function toast(t){ const el=$('#toast'); el.textContent=t; el.style.display='block'; clearTimeout(toast.t); toast.t=setTimeout(()=>el.style.display='none', 4200); }
+
+// ---------- clip status ----------
+function clipState(cid){
+  let used=false, work=false, inV=[];
+  for(const [vid,v] of Object.entries(videos)) for(const e of v.entries||[]) if(e.clipId===cid){
+    if(!inV.includes(vid)) inV.push(vid);
+    if(v.status==='fertig' && e.use) used=true; else if(v.status!=='fertig') work=true;
+  }
+  return {s: used?'used':work?'work':'free', inV};
+}
+const STL = {used:'im Video verwendet – bleibt', work:'in Arbeit', free:'unbenutzt – löschbar'};
+const clipUrl = cid => urls[cid] || (clips[cid]?.assetId ? '/_blob/'+clips[cid].assetId : '');
+async function blobUrl(cid){
+  const c=clips[cid]; if(urls[cid]) return urls[cid];
+  if(!c?.assetId) throw new Error('Ein Rohclip ist nicht gespeichert und nicht mehr verfügbar.');
+  const r = await fetch('/_blob/'+c.assetId); if(!r.ok) throw new Error('Clip „'+c.name+'“ konnte nicht geladen werden');
+  return urls[cid] = URL.createObjectURL(await r.blob());
+}
+
+// ---------- media helpers ----------
+async function probe(url){
+  const v=document.createElement('video'); v.muted=true; v.playsInline=true; v.preload='auto'; v.src=url;
+  await once(v,'loadedmetadata');
+  let dur=v.duration;
+  if(!isFinite(dur)){ v.currentTime=1e7; await once(v,'seeked').catch(()=>{}); dur=v.duration; if(!isFinite(dur)) dur=v.currentTime||0; }
+  v.currentTime=Math.min(1, dur/3); await once(v,'seeked').catch(()=>{});
+  const w=v.videoWidth||9, h=v.videoHeight||16, cv=document.createElement('canvas');
+  cv.width=240; cv.height=Math.round(240*h/w); cv.getContext('2d').drawImage(v,0,0,cv.width,cv.height);
+  let thumb=''; try{ thumb=cv.toDataURL('image/jpeg',.7); }catch{}
+  v.removeAttribute('src'); v.load();
+  return {dur:Math.round(dur*100)/100, w, h, thumb};
+}
+async function analyze(blob){
+  try{
+    const ab = await blob.arrayBuffer();
+    const oc = new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,8000,8000);
+    const buf = await oc.decodeAudioData(ab);
+    const ch=[]; for(let i=0;i<buf.numberOfChannels;i++) ch.push(buf.getChannelData(i));
+    const fs=Math.round(buf.sampleRate*0.05), n=Math.floor(buf.length/fs), rms=new Float32Array(n);
+    for(let f=0;f<n;f++){ let s=0; for(let i=f*fs;i<(f+1)*fs;i+=4){ let x=0; for(const c of ch) x+=c[i]; x/=ch.length; s+=x*x; } rms[f]=Math.sqrt(s/(fs/4)); }
+    const sorted=[...rms].sort((a,b)=>a-b), floor=sorted[Math.floor(n*0.1)]||0;
+    const thr=Math.max(floor*3, 0.008);
+    let segs=[], st=-1;
+    for(let f=0;f<=n;f++){ const on=f<n && rms[f]>thr; if(on&&st<0) st=f; if(!on&&st>=0){ segs.push([st*0.05,f*0.05]); st=-1; } }
+    const m=[]; for(const s of segs){ const l=m[m.length-1]; if(l && s[0]-l[1]<0.35) l[1]=s[1]; else m.push(s); }
+    return m.filter(s=>s[1]-s[0]>=0.15).slice(0,300).map(s=>[+s[0].toFixed(2),+s[1].toFixed(2)]);
+  }catch{ return null; }
+}
+function pickMime(){
+  for(const m of ['video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'])
+    if(window.MediaRecorder && MediaRecorder.isTypeSupported(m)) return m;
+  return '';
+}
+function getAC(){ if(!AC){ const C=window.AudioContext||window.webkitAudioContext; AC=new C(); } if(AC.state==='suspended') AC.resume().catch(()=>{}); return AC; }
+
+// segs: [{url,s,e,text}] -> recorded Blob
+async function renderSegs(segs, o){
+  if(!window.MediaRecorder) throw new Error('Dieser Browser kann keine Videos schneiden. Bitte Chrome, Edge oder Safari nutzen.');
+  const cv=document.createElement('canvas'); cv.width=o.W; cv.height=o.H; const g=cv.getContext('2d');
+  g.fillStyle='#000'; g.fillRect(0,0,o.W,o.H);
+  const ac=getAC(); await ac.resume().catch(()=>{});
+  const dest=ac.createMediaStreamDestination();
+  const v=document.createElement('video'); v.playsInline=true; v.preload='auto';
+  v.style.cssText='position:fixed;left:-9999px;top:0;width:4px;height:4px'; document.body.append(v);
+  const node=ac.createMediaElementSource(v); node.connect(dest);
+  const stream=new MediaStream([...cv.captureStream(30).getVideoTracks(), ...dest.stream.getAudioTracks()]);
+  const total=segs.reduce((a,s)=>a+(s.e-s.s),0)||1;
+  const vbr=Math.max(500000, Math.min(o.maxBr||6e6, Math.floor(MAXB*8*0.85/total)-128000));
+  const mime=pickMime();
+  const rec=new MediaRecorder(stream, mime?{mimeType:mime,videoBitsPerSecond:vbr,audioBitsPerSecond:128000}:{videoBitsPerSecond:vbr});
+  const chunks=[]; rec.ondataavailable=e=>{ if(e.data.size) chunks.push(e.data); };
+  let text='', live=true;
+  const frame=()=>{
+    if(v.readyState>=2 && v.videoWidth){
+      const r=Math.max(o.W/v.videoWidth, o.H/v.videoHeight), w=v.videoWidth*r, h=v.videoHeight*r;
+      g.fillStyle='#000'; g.fillRect(0,0,o.W,o.H); g.drawImage(v,(o.W-w)/2,(o.H-h)/2,w,h);
+      if(text){
+        const fs=Math.round(Math.min(o.W,o.H)*0.06); g.font='900 '+fs+'px "Archivo Black", Inter, sans-serif'; g.textAlign='center'; g.textBaseline='middle';
+        const words=text.split(/\s+/), lines=[]; let cur='';
+        for(const wd of words){ const t=cur?cur+' '+wd:wd; if(g.measureText(t).width>o.W*0.82 && cur){ lines.push(cur); cur=wd; } else cur=t; }
+        if(cur) lines.push(cur);
+        const lh=fs*1.25, y0=o.H*0.72-(lines.length-1)*lh/2;
+        lines.forEach((l,i)=>{ const tw=g.measureText(l).width; g.fillStyle='#ffd84d'; g.fillRect(o.W/2-tw/2-fs*.4, y0+i*lh-lh/2, tw+fs*.8, lh); g.fillStyle='#1b1500'; g.fillText(l,o.W/2,y0+i*lh+fs*.04); });
+      }
+    }
+  };
+  const loop=()=>{ if(!live) return; frame(); requestAnimationFrame(loop); };
+  rec.start(1000); rec.pause(); loop();
+  let done=0;
+  try{
+    for(const sg of segs){
+      if(o.signal?.aborted) throw new Error('Abgebrochen');
+      if(v.dataset.u!==sg.url){ v.src=sg.url; v.dataset.u=sg.url; await once(v,'loadedmetadata'); }
+      v.currentTime=sg.s; await once(v,'seeked'); text=sg.text||''; frame();
+      rec.resume(); await v.play();
+      await new Promise((res,rej)=>{ const t=()=>{ if(o.signal?.aborted) return rej(new Error('Abgebrochen')); frame(); const p=v.currentTime; o.onProg?.((done+Math.max(0,p-sg.s))/total); if(p>=sg.e-0.03||v.ended) return res(); setTimeout(t,15); }; t(); });
+      v.pause(); rec.pause(); done+=sg.e-sg.s;
+    }
+  } finally { live=false; }
+  const blob=await new Promise(r=>{ rec.onstop=()=>r(new Blob(chunks,{type:(rec.mimeType||mime||'video/webm').split(';')[0]})); rec.resume(); rec.stop(); });
+  stream.getTracks().forEach(t=>t.stop()); node.disconnect(); v.removeAttribute('src'); v.load(); v.remove();
+  return blob;
+}
+const extOf = b => b.type.includes('mp4') ? 'mp4' : 'webm';
+
+// ---------- uploads ----------
+async function addFiles(files, vid){
+  const small=[], big=[];
+  for(const f of files) (f.size<=MAXB ? small : big).push(f);
+  if(small.length){
+    prog('Clips speichern', 'Bereite vor…');
+    let i=0;
+    for(const f of small){ prog(null, 'Clip '+(++i)+' von '+small.length+': '+f.name, (i-1)/small.length); try{ await storeClip(f, f.name, vid); }catch(e){ toast(e.message||'Fehler beim Speichern'); } }
+    closeDlg(); render();
+  }
+  if(big.length) dlg(`<h2>Große Videos verkleinern</h2><p>${big.length} Datei${big.length>1?'en sind':' ist'} größer als 20 MB. Damit sie in die Datenbank passen, werden sie auf 720p verkleinert und – wenn sehr lang – in Teile geteilt. Das dauert ungefähr so lange wie das Video selbst. Bitte diesen Tab offen und im Vordergrund lassen.</p><div class="row"><button class="btn pri" id="goBig">Jetzt verkleinern</button><button class="btn" data-act="close">Abbrechen</button></div>`,
+    () => { $('#goBig').onclick = () => compressBig(big, vid); });
+}
+async function compressBig(files, vid){
+  getAC(); const ctl=new AbortController();
+  prog('Verkleinern', 'Starte…', 0, ctl);
+  try{
+    for(const [fi,f] of files.entries()){
+      const url=URL.createObjectURL(f), m=await probe(url);
+      const r=Math.min(1, 1280/Math.max(m.w,m.h)), W=Math.round(m.w*r/2)*2, H=Math.round(m.h*r/2)*2;
+      const parts=Math.max(1, Math.ceil(m.dur/150)), pl=m.dur/parts;
+      for(let p=0;p<parts;p++){
+        const b=await renderSegs([{url,s:p*pl,e:Math.min(m.dur,(p+1)*pl)}], {W,H,maxBr:2.5e6,signal:ctl.signal,
+          onProg:x=>prog(null, f.name+(parts>1?' – Teil '+(p+1)+'/'+parts:''), (fi+(p+x)/parts)/files.length)});
+        const nm=f.name.replace(/\.[^.]+$/,'')+(parts>1?' (Teil '+(p+1)+')':'');
+        await storeClip(new File([b], nm+'.'+extOf(b), {type:b.type}), nm, vid);
+      }
+      URL.revokeObjectURL(url);
+    }
+  }catch(e){ toast(e.message||'Verkleinern fehlgeschlagen'); }
+  closeDlg(); render();
+}
+async function storeClip(file, name, vid){
+  const url=URL.createObjectURL(file), m=await probe(url), speech=await analyze(file);
+  const id=uid('c'); urls[id]=url;
+  let assetId='';
+  if(assets){ const up=await assets.upload(file); assetId=up.id; }
+  const sp=speech&&speech.length?speech:null;
+  clips[id]={name:name.replace(/\.[^.]+$/,''), assetId, dur:m.dur, w:m.w, h:m.h, thumb:m.thumb, speech:sp, note:'', fromVideo:vid||'', createdAt:Date.now()};
+  save('clips', id, true);
+  if(vid && videos[vid]){
+    const a=sp?Math.max(0,sp[0][0]-0.15):0, b=sp?Math.min(m.dur,sp[sp.length-1][1]+0.25):m.dur;
+    videos[vid].entries.push({k:uid('e'), clipId:id, in:+a.toFixed(2), out:+b.toFixed(2), text:'', use:true});
+    videos[vid].planned=false; save('videos', vid);
+  }
+  return id;
+}
+
+// ---------- cut planning ----------
+function buildSegs(v){
+  const out=[];
+  for(const e of v.entries||[]){
+    if(!e.use) continue; const c=clips[e.clipId]; if(!c) continue;
+    const a=Math.max(0,+e.in||0), b=Math.min(c.dur||1e9, +e.out||c.dur);
+    if(b-a<0.1) continue;
+    if(v.cutPauses && c.speech){
+      let r=c.speech.map(s=>[Math.max(a,s[0]-0.12),Math.min(b,s[1]+0.15)]).filter(s=>s[1]-s[0]>0.1);
+      const m=[]; for(const s of r){ const l=m[m.length-1]; if(l && s[0]-l[1]<0.6) l[1]=Math.max(l[1],s[1]); else m.push(s); }
+      if(m.length){ for(const s of m) out.push({c, cid:e.clipId, s:s[0], e:s[1], text:e.text}); continue; }
+    }
+    out.push({c, cid:e.clipId, s:a, e:b, text:e.text});
+  }
+  return out;
+}
+const segDur = v => buildSegs(v).reduce((a,s)=>a+s.e-s.s,0);
+function archiveContext(){
+  return Object.values(videos).filter(v=>v.status==='fertig'&&v.title).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0)).slice(0,10)
+    .map(v=>'- '+v.title+' | '+(v.hashtags||[]).join(' ')).join('\n') || '(noch keine)';
+}
+async function planCut(v, withCut){
+  if(!sample) throw new Error('Claude ist in dieser Ansicht nicht verfügbar.');
+  const list=(v.entries||[]).map((e,i)=>{ const c=clips[e.clipId]||{}; return {key:e.k, nr:i+1, name:c.name, dauer:c.dur, notiz:c.note||'', sprechphasen:(c.speech||[]).slice(0,40), aktuell:{in:e.in,out:e.out,benutzen:e.use}}; });
+  const imgs=[]; if(imgLimit) for(const e of (v.entries||[]).slice(0,imgLimit)){ const c=clips[e.clipId]; if(c?.thumb){ try{ imgs.push(await (await fetch(c.thumb)).blob()); }catch{} } }
+  const prompt=`Du bist Cutter und Social-Media-Texter für den Kanal "Fantastic Findz" (Fundstücke, Entdeckungen). Antworte auf Deutsch.
+${withCut?`AUFGABE 1 – Schnitt: Lege fest, welche Rohclips in welcher Reihenfolge ins Video kommen und welche Abschnitte (in/out in Sekunden) benutzt werden. Halte dich an die Schnitt-Notizen. Lass Clips weg, die laut Notizen misslungen sind (versprochen, doppelt, schlecht). Nutze die Sprechphasen, um Anfang/Ende ohne Stille zu setzen. Ein Clip darf mehrmals vorkommen (z. B. zwei Abschnitte). Optional kurze Text-Einblendung (max. 6 Wörter) pro Abschnitt, sonst "".
+`:''}AUFGABE ${withCut?2:1} – Texte: ein packender Titel (max. 70 Zeichen), eine kurze Beschreibung (2–3 Sätze), 5–10 passende Hashtags (immer mit #fantasticfindz). Bleib im Stil der bisherigen Videos.
+
+Titel des Projekts: ${v.title||'(noch keiner)'}
+Format: ${v.fmt}
+Schnitt-Notizen: ${v.notes||'(keine)'}
+Rohclips (JSON): ${JSON.stringify(list)}
+${imgs.length?'Die Bilder sind Standbilder der Clips in derselben Reihenfolge (Bild 1 = Clip nr 1 usw.).':''}
+Bisherige Videos des Kanals:
+${archiveContext()}
+
+Antworte NUR mit JSON in genau dieser Form:
+{${withCut?'"schnitt":[{"key":"<key>","in":0.0,"out":5.2,"text":""}],':''}"titel":"...","beschreibung":"...","hashtags":["#fantasticfindz","#..."]}`;
+  const opts={cache:false}; if(imgs.length) opts.images=imgs;
+  const r=await sample.json(prompt, opts);
+  if(!r || typeof r!=='object') throw new Error('Claude hat kein brauchbares Ergebnis geliefert.');
+  if(withCut && Array.isArray(r.schnitt) && r.schnitt.length){
+    const byK=Object.fromEntries(v.entries.map(e=>[e.k,e])), seen=new Set(), ne=[];
+    for(const s of r.schnitt){
+      const base=byK[String(s.key)]; if(!base) continue; const c=clips[base.clipId]||{dur:0};
+      const e=seen.has(base.k)?{...base,k:uid('e')}:base; seen.add(base.k);
+      const a=Math.max(0,Number(s.in)||0), b=Math.min(c.dur||1e9, Number(s.out)||c.dur);
+      Object.assign(e,{in:+a.toFixed(2), out:+(b>a?b:c.dur).toFixed(2), text:String(s.text||'').slice(0,60), use:true}); ne.push(e);
+    }
+    for(const e of v.entries) if(!seen.has(e.k)){ e.use=false; ne.push(e); }
+    if(ne.some(e=>e.use)){ v.entries=ne; v.planned=true; }
+  }
+  if(r.titel) v.title=String(r.titel).slice(0,120);
+  if(r.beschreibung) v.description=String(r.beschreibung).slice(0,2000);
+  if(Array.isArray(r.hashtags)) v.hashtags=r.hashtags.map(h=>'#'+String(h).replace(/^#+/,'').replace(/\s+/g,'')).filter(h=>h.length>1).slice(0,15);
+}
+const claudeErr = e => ({not_granted:'Claude wurde nicht erlaubt.',rate_limited:'Claude ist gerade ausgelastet – später nochmal.',invalid_json:'Claude-Antwort war unlesbar – bitte nochmal versuchen.',refused:'Claude hat die Anfrage abgelehnt.'}[e?.code] || e?.message || 'Fehler bei Claude');
+
+async function finish(vid){
+  getAC();
+  const v=videos[vid]; if(!v) return;
+  if(!(v.entries||[]).some(e=>e.use)) return toast('Erst Clips hinzufügen.');
+  const ctl=new AbortController();
+  prog('Video fertigstellen','Starte…',0,ctl);
+  try{
+    if(sample && !v.planned && v.autoPlan!==false){
+      prog(null,'Claude plant den Schnitt und schreibt die Texte…',0.02);
+      try{ await planCut(v,true); save('videos',vid); }catch(e){ if(e.code==='cancelled') throw e; toast(claudeErr(e)+' – schneide mit deiner Reihenfolge.'); }
+    }
+    if(ctl.signal.aborted) throw new Error('Abgebrochen');
+    prog(null,'Rohclips laden…',0.05);
+    const raw=buildSegs(v); if(!raw.length) throw new Error('Keine nutzbaren Abschnitte.');
+    const segs=[]; for(const s of raw) segs.push({url:await blobUrl(s.cid), s:s.s, e:s.e, text:s.text});
+    const [W,H]=FMT[v.fmt]||FMT['9:16'];
+    const blob=await renderSegs(segs,{W,H,signal:ctl.signal,onProg:x=>prog(null,'Schneiden… '+Math.round(x*100)+' % (Tab offen lassen)',0.08+x*0.82)});
+    prog(null,'Fertiges Video speichern…',0.92);
+    const fu=URL.createObjectURL(blob); urls['final-'+vid]=fu;
+    if(assets && blob.size<=20*1024*1024){
+      if(v.finalId) assets.delete(v.finalId).catch(()=>{});
+      const up=await assets.upload(new File([blob],'final.'+extOf(blob),{type:blob.type})); v.finalId=up.id;
+    } else if(assets) toast('Fertiges Video ist größer als 20 MB – bitte herunterladen, es wird nicht in der Datenbank gespeichert.');
+    v.finalExt=extOf(blob); v.finalDur=+(segDur(v)).toFixed(1);
+    if(sample && (!v.description || !(v.hashtags||[]).length)){ prog(null,'Texte schreiben…',0.96); try{ await planCut(v,false); }catch{} }
+    v.status='fertig'; v.doneAt=Date.now(); save('videos',vid,true);
+    closeDlg(); render();
+    const free=freeClipsOf(vid);
+    if(free.length) toast(free.length+' Rohclip(s) wurden nicht verwendet und können unten gelöscht werden.');
+  }catch(e){ closeDlg(); toast(e.code==='cancelled'||e.message==='Abgebrochen'?'Abgebrochen.':(e.message||'Fehler beim Schneiden')); }
+}
+const freeClipsOf = vid => [...new Set((videos[vid]?.entries||[]).map(e=>e.clipId))].filter(cid=>clips[cid] && clipState(cid).s==='free');
+async function deleteClips(ids){
+  for(const cid of ids){
+    const c=clips[cid]; if(!c || clipState(cid).s!=='free') continue;
+    if(assets && c.assetId) await assets.delete(c.assetId).catch(()=>{});
+    for(const [vid,v] of Object.entries(videos)) if((v.entries||[]).some(e=>e.clipId===cid)){ v.entries=v.entries.filter(e=>e.clipId!==cid); save('videos',vid); }
+    if(urls[cid]){ URL.revokeObjectURL(urls[cid]); delete urls[cid]; }
+    await remove('clips',cid);
+  }
+  render(); toast(ids.length+' Rohclip(s) gelöscht.');
+}
+
+// ---------- dialogs ----------
+function dlg(html, after){ $('#dlg').innerHTML='<div class="dlg" role="dialog" aria-modal="true"><div>'+html+'</div></div>'; after&&after(); }
+function closeDlg(){ $('#dlg').querySelectorAll('video').forEach(v=>v.pause()); $('#dlg').innerHTML=''; progCtl=null; }
+let progCtl=null;
+function prog(title, step, frac, ctl){
+  if(title!==null && title!==undefined){ progCtl=ctl||null; dlg(`<h2>${esc(title)}</h2><p id="pStep"></p><div class="bar"><i id="pBar"></i></div>${ctl?'<button class="btn" id="pStop">Abbrechen</button>':''}`, ()=>{ const b=$('#pStop'); if(b) b.onclick=()=>ctl.abort(); }); }
+  const s=$('#pStep'), b=$('#pBar'); if(s && step) s.textContent=step; if(b && frac!=null) b.style.width=Math.round(frac*100)+'%';
+}
+function ask(text, yes){ return new Promise(r=>{ dlg(`<h2>Sicher?</h2><p>${esc(text)}</p><div class="row"><button class="btn pri" id="aY">${esc(yes||'Ja')}</button><button class="btn" id="aN">Abbrechen</button></div>`, ()=>{ $('#aY').onclick=()=>{closeDlg();r(true)}; $('#aN').onclick=()=>{closeDlg();r(false)}; }); }); }
+function player(vid, k){
+  const v=videos[vid], e=v.entries.find(x=>x.k===k), c=clips[e?.clipId]; if(!c) return;
+  dlg(`<h2>${esc(c.name)}</h2><video id="pv" controls playsinline style="width:100%;max-height:60vh;background:#000;border-radius:12px"></video>
+  <p class="hint">Spiel das Video ab, halte an der richtigen Stelle an und setze Start oder Ende.</p>
+  <div class="row"><button class="btn" id="setIn">Start hier setzen</button><button class="btn" id="setOut">Ende hier setzen</button><span class="sp"></span><button class="btn ink" data-act="close">Fertig</button></div>`, ()=>{
+    const pv=$('#pv'); pv.src=clipUrl(e.clipId); pv.addEventListener('loadedmetadata',()=>{ pv.currentTime=+e.in||0; },{once:true});
+    $('#setIn').onclick=()=>{ e.in=+pv.currentTime.toFixed(2); if(e.out<=e.in) e.out=c.dur; v.planned=false; save('videos',vid); toast('Start: '+fmtT(e.in)); pendingRender=true; };
+    $('#setOut').onclick=()=>{ e.out=+pv.currentTime.toFixed(2); if(e.out<=e.in) e.in=0; v.planned=false; save('videos',vid); toast('Ende: '+fmtT(e.out)); pendingRender=true; };
+  });
+}
+async function preview(vid){
+  const v=videos[vid], segs=buildSegs(v); if(!segs.length) return toast('Nichts zum Abspielen.');
+  let stop=false;
+  dlg(`<h2>Vorschau</h2><video id="pv" playsinline style="width:100%;max-height:64vh;background:#000;border-radius:12px"></video><p class="hint" id="pvt"></p><button class="btn ink" id="pvS">Schließen</button>`, ()=>{ $('#pvS').onclick=()=>{stop=true;closeDlg();}; });
+  const pv=$('#pv');
+  for(const [i,s] of segs.entries()){
+    if(stop||!pv.isConnected) return;
+    $('#pvt').textContent='Abschnitt '+(i+1)+' von '+segs.length+' · '+s.c.name+(s.text?' · Einblendung: '+s.text:'');
+    try{
+      const u=clipUrl(s.cid); if(pv.dataset.u!==u){ pv.src=u; pv.dataset.u=u; await once(pv,'loadedmetadata'); }
+      pv.currentTime=s.s; await once(pv,'seeked'); await pv.play();
+      while(!stop && pv.isConnected && pv.currentTime<s.e-0.03 && !pv.ended && !pv.paused) await wait(20);
+      pv.pause();
+    }catch(e){ toast('Vorschau: '+(e.message||'Fehler')); return; }
+  }
+}
+function archivePicker(vid){
+  const sel=new Set(), have=new Set((videos[vid].entries||[]).map(e=>e.clipId));
+  const list=Object.entries(clips).filter(([id])=>!have.has(id)).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+  const draw=q=>list.filter(([,c])=>!q||(c.name+' '+(videos[c.fromVideo]?.title||'')).toLowerCase().includes(q)).map(([id,c])=>`<button data-c="${esc(id)}" class="${sel.has(id)?'on':''}"><div class="th" style="background-image:url('${esc(c.thumb)}')"></div><span><b>${esc(c.name)}</b><br>${esc(videos[c.fromVideo]?.title||'ohne Video')} · ${fmtT(c.dur)}</span></button>`).join('')||'<p class="hint">Keine weiteren Rohclips im Archiv.</p>';
+  dlg(`<h2>Aus dem Archiv holen</h2><p class="hint">Alle Rohclips aus alten und laufenden Videos. Tippe an, was ins neue Video soll.</p><input type="search" id="apQ" placeholder="Suchen nach Clip oder Video…"><div class="pick" id="apL">${draw('')}</div><div class="row"><button class="btn pri" id="apOk">Hinzufügen</button><button class="btn" data-act="close">Abbrechen</button></div>`, ()=>{
+    $('#apQ').oninput=ev=>{ $('#apL').innerHTML=draw(ev.target.value.toLowerCase()); };
+    $('#apL').onclick=ev=>{ const b=ev.target.closest('[data-c]'); if(!b) return; const id=b.dataset.c; sel.has(id)?sel.delete(id):sel.add(id); b.classList.toggle('on'); };
+    $('#apOk').onclick=()=>{ const v=videos[vid]; for(const id of sel){ const c=clips[id], sp=c.speech; v.entries.push({k:uid('e'),clipId:id,in:sp?Math.max(0,sp[0][0]-0.15):0,out:sp?Math.min(c.dur,sp[sp.length-1][1]+0.25):c.dur,text:'',use:true}); } v.planned=false; save('videos',vid); closeDlg(); render(); };
+  });
+}
+
+// ---------- views ----------
+function stats(){
+  const vs=Object.values(videos), done=vs.filter(v=>v.status==='fertig').length, mb=Object.keys(clips).length;
+  $('#stats').innerHTML=`<div><b>${done}</b>fertige Videos</div><div><b>${vs.length-done}</b>offen</div><div><b>${mb}</b>Rohclips</div>`;
+}
+function navHtml(){
+  const vs=Object.values(videos), o=vs.filter(v=>v.status!=='fertig').length;
+  const t=(id,l)=>`<button class="tab ${view.name==='list'&&view.tab===id||view.name===id?'on':''}" data-act="tab" data-t="${id}">${l}</button>`;
+  $('#nav').innerHTML=t('offen','Offen ('+o+')')+t('fertig','Fertig ('+(vs.length-o)+')')+t('bibliothek','Rohclip-Archiv');
+}
+function render(){
+  const a=document.activeElement;
+  if(a && $('#app').contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && a.type!=='checkbox'){ pendingRender=true; stats(); navHtml(); return; }
+  pendingRender=false; stats(); navHtml();
+  if(view.name==='edit' && !videos[view.id] && !loaded) $('#app').innerHTML='<p class="hint">Lädt…</p>';
+  else if(view.name==='edit' && videos[view.id]) $('#app').innerHTML=editHtml(view.id);
+  else if(view.name==='bibliothek') $('#app').innerHTML=libHtml();
+  else { if(view.name==='edit') view={name:'list',tab:'offen',q:''}; $('#app').innerHTML=listHtml(); }
+}
+function thumbOf(v){ const e=(v.entries||[]).find(e=>clips[e.clipId]?.thumb); return e?clips[e.clipId].thumb:''; }
+function listHtml(){
+  const q=view.q.toLowerCase();
+  const vs=Object.entries(videos).filter(([,v])=>(view.tab==='fertig')===(v.status==='fertig'))
+    .filter(([,v])=>!q||[v.title,v.description,(v.hashtags||[]).join(' '),v.notes].join(' ').toLowerCase().includes(q))
+    .sort((a,b)=>(b[1].doneAt||b[1].createdAt||0)-(a[1].doneAt||a[1].createdAt||0));
+  const cards=vs.map(([id,v])=>{ const th=thumbOf(v);
+    return `<button class="vc" data-act="open" data-id="${esc(id)}"><div class="th" style="${th?`background-image:url('${esc(th)}')`:''}">${v.status==='fertig'?(v.kind==='archiv'?'<span class="chip arc">Archiv</span>':'<span class="chip done">fertig</span>'):'<span class="chip open">offen</span>'}</div>
+    <div class="bd"><h3>${esc(v.title||'Ohne Titel')}</h3><div class="meta">${fmtD(v.doneAt||v.createdAt)} · ${(v.entries||[]).length} Rohclips${v.status==='fertig'&&v.finalDur?' · '+fmtT(v.finalDur):''}</div>${(v.hashtags||[]).length?`<div class="tags">${esc(v.hashtags.join(' '))}</div>`:''}</div></button>`; }).join('');
+  return `<div class="row" style="margin-bottom:18px"><input type="search" id="q" placeholder="Videos durchsuchen – Titel, Beschreibung, Hashtags…" value="${esc(view.q)}" style="flex:1 1 260px"><button class="btn pri" data-act="new">+ Neues Video</button><button class="btn" data-act="old">Altes Video eintragen</button></div>
+  ${cards?`<div class="grid">${cards}</div>`:`<div class="empty"><h3>${q?'Nichts gefunden':view.tab==='fertig'?'Noch keine fertigen Videos':'Kein offenes Video'}</h3><p>${view.tab==='fertig'?'Fertige Videos und eingetragene alte Videos landen hier – mit Titel, Beschreibung und Hashtags.':'Leg ein neues Video an, dreh oder lade Rohclips hoch und drück am Ende auf „Fertig“.'}</p><button class="btn pri" data-act="${view.tab==='fertig'?'old':'new'}">${view.tab==='fertig'?'Altes Video eintragen':'+ Neues Video'}</button></div>`}`;
+}
+function clipCard(vid, e, i){
+  const c=clips[e.clipId]; if(!c) return '';
+  return `<div class="cl ${e.use?'':'off'}" data-k="${esc(e.k)}"><span class="pt">${i+1}</span>
+  <div class="th" data-act="play" style="background-image:url('${esc(c.thumb)}')" title="Abspielen &amp; Start/Ende setzen"></div>
+  <div><div class="row"><span class="nm">${esc(c.name)}</span><span class="meta">${fmtT(c.dur)}${c.speech?'':' · kein Ton erkannt'}</span><span class="sp"></span>
+  <label class="row" style="gap:6px;font-size:14px;font-weight:600"><input type="checkbox" data-e="use" ${e.use?'checked':''}> benutzen</label></div>
+  <div class="io"><div><label class="f">Start (Sek.)</label><input type="number" step="0.1" min="0" data-e="in" value="${esc(e.in)}"></div><div><label class="f">Ende (Sek.)</label><input type="number" step="0.1" min="0" data-e="out" value="${esc(e.out)}"></div></div>
+  <input type="text" data-e="text" placeholder="Text-Einblendung (optional)" value="${esc(e.text)}" style="margin-bottom:8px">
+  <input type="text" data-c="note" placeholder="Notiz zum Clip, z. B. „hier versprochen“" value="${esc(c.note)}">
+  <div class="row" style="margin-top:8px"><button class="btn sm" data-act="up" ${i?'':'disabled'} aria-label="Nach oben">Nach oben</button><button class="btn sm" data-act="down" aria-label="Nach unten">Nach unten</button><span class="sp"></span><button class="btn sm" data-act="rm">Entfernen</button></div></div></div>`;
+}
+function editHtml(vid){
+  const v=videos[vid], done=v.status==='fertig', en=v.entries||[];
+  const fu=urls['final-'+vid]||(v.finalId?'/_blob/'+v.finalId:'');
+  const free=done?freeClipsOf(vid):[];
+  const txt=(lbl,f,val)=>`<div class="txt"><div class="row"><b>${lbl}</b><button class="btn sm" data-act="copy" data-f="${f}">Kopieren</button></div><p>${esc(val||'–')}</p></div>`;
+  return `<div class="row" style="margin-bottom:16px"><button class="btn" data-act="back">Zurück</button><span class="chip ${done?(v.kind==='archiv'?'arc':'done'):'open'}">${done?(v.kind==='archiv'?'Archiv':'fertig'):'offen'}</span><span class="sp"></span><button class="btn sm" data-act="delvid">Video löschen</button></div>
+  <input type="text" data-v="title" placeholder="Titel des Videos" value="${esc(v.title)}" style="font:400 clamp(24px,4vw,36px) 'Archivo Black',Inter;padding:12px 14px;margin-bottom:20px">
+  <div class="ed"><div class="panel"><div class="row" style="margin-bottom:12px"><h2 style="margin:0">Rohclips</h2><span class="meta">${en.filter(e=>e.use).length} benutzt · Schnitt ${fmtT(segDur(v))}</span></div>
+    <div class="row" style="margin-bottom:16px"><button class="btn pri" data-act="rec">Video drehen</button><button class="btn" data-act="up-f">Hochladen</button><button class="btn" data-act="arch">Aus Archiv holen</button></div>
+    <div class="clips">${en.map((e,i)=>clipCard(vid,e,i)).join('')||'<div class="empty"><h3>Noch keine Clips</h3><p>Dreh direkt mit der Handy-Kamera, lade Videos hoch oder hol alte Rohclips aus dem Archiv.</p></div>'}</div>
+  </div>
+  <div style="display:grid;gap:20px">
+  ${done?`<div class="panel res"><h2>Fertiges Video</h2>${fu?`<video controls playsinline src="${esc(fu)}"></video>`:'<p class="hint">Kein fertiges Video gespeichert.</p>'}
+    <div class="row" style="margin-top:10px">${fu&&dl?'<button class="btn ink" data-act="dl">Herunterladen</button>':''}<button class="btn" data-act="final-up">${fu?'Ersetzen':'Fertiges Video hochladen'}</button></div>
+    ${txt('Titel','title',v.title)}${txt('Beschreibung','description',v.description)}${txt('Hashtags','hashtags',(v.hashtags||[]).join(' '))}
+    <div class="row" style="margin-top:12px">${sample?'<button class="btn" data-act="gentext">Texte neu schreiben (Claude)</button>':''}<button class="btn" data-act="reopen">Wieder öffnen &amp; neu schneiden</button></div>
+    ${free.length?`<div class="txt" style="border-color:var(--redd)"><b>${free.length} unbenutzte Rohclips</b><p class="hint">Diese Clips kamen im fertigen Video nicht vor (z. B. versprochen). Verwendete Rohclips bleiben immer gespeichert.</p><button class="btn pri sm" data-act="delfree" style="margin-top:8px">Unbenutzte löschen</button></div>`:''}
+  </div>`:''}
+  <div class="panel"><h2>${done?'Notizen':'Schnitt-Notizen'}</h2>
+    <label class="f" for="nt">Wie soll geschnitten werden?</label>
+    <textarea id="nt" data-v="notes" placeholder="z. B. Mit dem Fund anfangen, Clip 3 ist versprochen, am Ende Preis zeigen, schnelle Schnitte…">${esc(v.notes)}</textarea>
+    <div class="io"><div><label class="f">Format</label><select data-v="fmt">${Object.keys(FMT).map(f=>`<option ${v.fmt===f?'selected':''}>${f}</option>`).join('')}</select></div>
+    <div><label class="f">${done?'Veröffentlicht am':'Angelegt am'}</label><input type="date" data-v="${done?'doneAt':'createdAt'}" value="${(()=>{const d=new Date((done?v.doneAt:v.createdAt)||Date.now());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})()}"></div></div>
+    <label class="row" style="gap:8px;margin:6px 0"><input type="checkbox" data-v="cutPauses" ${v.cutPauses?'checked':''}> Sprechpausen automatisch rausschneiden</label>
+    ${sample?`<label class="row" style="gap:8px;margin:6px 0"><input type="checkbox" data-v="autoPlan" ${v.autoPlan!==false?'checked':''}> Claude plant beim Fertigstellen Reihenfolge, Schnitt &amp; Texte</label>`:'<p class="hint">Claude ist hier nicht verfügbar – geschnitten wird nach deiner Reihenfolge, Texte trägst du selbst ein.</p>'}
+    ${done?'':`<div class="row" style="margin-top:14px">${sample?'<button class="btn" data-act="plan">Schnitt jetzt planen lassen</button>':''}<button class="btn" data-act="prev">Vorschau</button></div>
+    <button class="btn pri big" data-act="finish" style="width:100%;margin-top:14px" ${en.some(e=>e.use)?'':'disabled'}>Fertig – Video schneiden</button>
+    <p class="hint">Geschnitten wird direkt hier im Browser, in Echtzeit. Tab offen lassen.${v.planned?' Claude-Plan ist übernommen.':''}</p>`}
+    ${done?'':`<details style="margin-top:10px"><summary class="hint">Titel, Beschreibung &amp; Hashtags vorab</summary><label class="f" style="margin-top:8px">Beschreibung</label><textarea data-v="description">${esc(v.description)}</textarea><label class="f" style="margin-top:8px">Hashtags</label><input type="text" data-v="hashtags" value="${esc((v.hashtags||[]).join(' '))}"></details>`}
+    ${done?`<label class="f" style="margin-top:12px">Beschreibung bearbeiten</label><textarea data-v="description">${esc(v.description)}</textarea><label class="f" style="margin-top:8px">Hashtags bearbeiten</label><input type="text" data-v="hashtags" value="${esc((v.hashtags||[]).join(' '))}">`:''}
+  </div></div></div>`;
+}
+function libHtml(){
+  const q=libQ.toLowerCase();
+  const all=Object.entries(clips).map(([id,c])=>[id,c,clipState(id)]).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+  const list=all.filter(([,c,s])=>(libFilter==='alle'||s.s===libFilter)&&(!q||(c.name+' '+(c.note||'')).toLowerCase().includes(q)));
+  const nFree=all.filter(x=>x[2].s==='free').length;
+  const f=(k,l)=>`<button class="tab ${libFilter===k?'on':''}" data-act="lf" data-f="${k}">${l}</button>`;
+  return `<div class="row" style="margin-bottom:12px"><h2 style="font-size:30px">Rohclip-Archiv</h2><span class="sp"></span>${nFree?`<button class="btn pri" data-act="delallfree">Alle ${nFree} unbenutzten löschen</button>`:''}</div>
+  <p class="hint">Rohclips, die in einem fertigen Video vorkommen, bleiben immer erhalten. Unbenutzte (z. B. versprochen) kannst du löschen. Jedes neue Video kann über „Aus Archiv holen“ auf alle Clips zugreifen.</p>
+  <div class="row" style="margin:12px 0">${f('alle','Alle')}${f('used','Verwendet')}${f('work','In Arbeit')}${f('free','Unbenutzt')}<input type="search" id="lq" placeholder="Clip suchen…" value="${esc(libQ)}" style="flex:1 1 200px"></div>
+  <div class="grid lib">${list.map(([id,c,s])=>`<div class="cl"><div class="th" style="background-image:url('${esc(c.thumb)}')"></div><div><div class="nm">${esc(c.name)}</div><div class="meta">${fmtT(c.dur)} · ${fmtD(c.createdAt)}</div><span class="chip ${s.s}">${STL[s.s]}</span><div class="meta" style="margin-top:4px">${s.inV.map(x=>esc(videos[x]?.title||'Ohne Titel')).join(', ')||'in keinem Video'}</div>${s.s==='free'?`<button class="btn sm" data-act="delclip" data-id="${esc(id)}" style="margin-top:6px">Löschen</button>`:''}</div></div>`).join('')||'<div class="empty"><h3>Keine Rohclips</h3><p>Clips erscheinen hier, sobald du in einem Video welche drehst oder hochlädst.</p></div>'}</div>`;
+}
+
+// ---------- events ----------
+function go(v){ view=v; location.hash = v.name==='edit' ? 'video-'+v.id : v.name==='bibliothek' ? 'bibliothek' : v.tab==='fertig' ? 'fertig' : ''; render(); window.scrollTo(0,0); }
+function route(){ const h=location.hash.slice(1); if(h.startsWith('video-')) view={name:'edit',id:h.slice(6)}; else if(h==='bibliothek') view={name:'bibliothek'}; else view={name:'list',tab:h==='fertig'?'fertig':'offen',q:''}; render(); }
+window.addEventListener('hashchange', route);
+function newVideo(old){
+  const id=uid('v');
+  videos[id]={title:'', status:old?'fertig':'offen', kind:old?'archiv':'projekt', fmt:'9:16', notes:'', entries:[], cutPauses:true, autoPlan:true, description:'', hashtags:[], finalId:'', createdAt:Date.now(), doneAt:old?Date.now():0, planned:false};
+  save('videos',id,true); go({name:'edit',id});
+}
+let upTarget=null;
+document.addEventListener('click', async ev=>{
+  const b=ev.target.closest('[data-act]'); if(!b) return;
+  const act=b.dataset.act, vid=view.id, v=videos[vid], card=b.closest('[data-k]'), k=card?.dataset.k;
+  const ei=v&&k?v.entries.findIndex(e=>e.k===k):-1;
+  switch(act){
+    case 'close': closeDlg(); if(pendingRender) render(); break;
+    case 'tab': { const t=b.dataset.t; go(t==='bibliothek'?{name:'bibliothek'}:{name:'list',tab:t,q:''}); break; }
+    case 'new': newVideo(false); break;
+    case 'old': newVideo(true); toast('Trag Titel, Beschreibung und Hashtags ein und lade das fertige Video und die Rohclips hoch.'); break;
+    case 'open': go({name:'edit',id:b.dataset.id}); break;
+    case 'back': go({name:'list',tab:v?.status==='fertig'?'fertig':'offen',q:''}); break;
+    case 'rec': upTarget=vid; $('#fRec').click(); break;
+    case 'up-f': upTarget=vid; $('#fUp').click(); break;
+    case 'final-up': upTarget=vid; $('#fFinal').click(); break;
+    case 'arch': archivePicker(vid); break;
+    case 'play': player(vid,k); break;
+    case 'up': if(ei>0){ [v.entries[ei-1],v.entries[ei]]=[v.entries[ei],v.entries[ei-1]]; v.planned=false; save('videos',vid); render(); } break;
+    case 'down': if(ei>=0&&ei<v.entries.length-1){ [v.entries[ei+1],v.entries[ei]]=[v.entries[ei],v.entries[ei+1]]; v.planned=false; save('videos',vid); render(); } break;
+    case 'rm': if(ei>=0){ v.entries.splice(ei,1); v.planned=false; save('videos',vid); render(); toast('Aus dem Video entfernt – der Clip bleibt im Archiv.'); } break;
+    case 'prev': preview(vid); break;
+    case 'plan': b.disabled=true; b.textContent='Claude denkt nach…'; try{ await planCut(v,true); save('videos',vid,true); toast('Schnittplan übernommen – prüfe Reihenfolge und Abschnitte.'); }catch(e){ toast(claudeErr(e)); } render(); break;
+    case 'gentext': b.disabled=true; b.textContent='Claude schreibt…'; try{ await planCut(v,false); save('videos',vid,true); }catch(e){ toast(claudeErr(e)); } render(); break;
+    case 'finish': finish(vid); break;
+    case 'reopen': v.status='offen'; v.planned=false; save('videos',vid,true); render(); break;
+    case 'delvid': {
+      if(!await ask('„'+(v.title||'Ohne Titel')+'“ löschen? Die Rohclips bleiben im Archiv; danach unbenutzte kannst du dort löschen.','Video löschen')) return;
+      if(assets&&v.finalId) assets.delete(v.finalId).catch(()=>{}); await remove('videos',vid); go({name:'list',tab:'offen',q:''}); break; }
+    case 'delfree': { const ids=freeClipsOf(vid); if(await ask(ids.length+' unbenutzte Rohclips endgültig löschen?','Löschen')) deleteClips(ids); break; }
+    case 'delclip': if(await ask('Diesen Rohclip endgültig löschen?','Löschen')) deleteClips([b.dataset.id]); break;
+    case 'delallfree': { const ids=Object.keys(clips).filter(id=>clipState(id).s==='free'); if(await ask(ids.length+' unbenutzte Rohclips aus allen Videos endgültig löschen?','Alle löschen')) deleteClips(ids); break; }
+    case 'lf': libFilter=b.dataset.f; render(); break;
+    case 'copy': { const f=b.dataset.f, t=f==='hashtags'?(v.hashtags||[]).join(' '):(v[f]||''); try{ await navigator.clipboard.writeText(t); toast('Kopiert.'); }catch{ toast('Kopieren ging nicht – bitte Text markieren.'); } break; }
+    case 'dl': try{
+        let blob; const lu=urls['final-'+vid]; blob=await (await fetch(lu||'/_blob/'+v.finalId)).blob();
+        await dl.save({filename:(v.title||'fantastic-findz').replace(/[^\wäöüÄÖÜß -]+/g,'').trim().slice(0,60)+'.'+(v.finalExt||extOf(blob)), data:blob});
+      }catch(e){ toast('Download abgebrochen.'); } break;
+  }
+});
+document.addEventListener('input', ev=>{
+  const t=ev.target;
+  if(t.id==='q'){ view.q=t.value; const p=t.selectionStart; $('#app').innerHTML=listHtml(); const n=$('#q'); n.focus(); n.setSelectionRange(p,p); return; }
+  if(t.id==='lq'){ libQ=t.value; const p=t.selectionStart; $('#app').innerHTML=libHtml(); const n=$('#lq'); n.focus(); n.setSelectionRange(p,p); return; }
+  const v=videos[view.id]; if(!v) return;
+  if(t.dataset.v){
+    const f=t.dataset.v;
+    if(t.type==='checkbox') v[f]=t.checked;
+    else if(f==='hashtags') v.hashtags=t.value.split(/[\s,]+/).filter(Boolean).map(h=>'#'+h.replace(/^#+/,''));
+    else if(t.type==='date'){ const d=t.value?new Date(t.value+'T12:00'):null; if(d) v[f]=d.getTime(); }
+    else v[f]=t.value;
+    if(f==='notes'||f==='cutPauses') v.planned=false;
+    save('videos',view.id);
+  } else if(t.dataset.e){
+    const e=v.entries.find(x=>x.k===t.closest('[data-k]').dataset.k); if(!e) return;
+    if(t.dataset.e==='use') e.use=t.checked; else if(t.dataset.e==='text') e.text=t.value; else e[t.dataset.e]=Math.max(0,+t.value||0);
+    if(t.dataset.e!=='text') v.planned=false;
+    save('videos',view.id); if(t.type==='checkbox') render();
+  } else if(t.dataset.c==='note'){
+    const e=v.entries.find(x=>x.k===t.closest('[data-k]').dataset.k), c=e&&clips[e.clipId]; if(!c) return;
+    c.note=t.value; v.planned=false; save('clips',e.clipId);
+  }
+});
+document.addEventListener('change', ev=>{ const t=ev.target; if(t.type==='checkbox' && t.dataset.v) render(); });
+document.addEventListener('focusout', ()=>setTimeout(()=>{ if(pendingRender && !$('#dlg').innerHTML) render(); },0));
+for(const id of ['fRec','fUp']) $('#'+id).addEventListener('change', ev=>{ const fs=[...ev.target.files]; ev.target.value=''; if(fs.length&&videos[upTarget]) addFiles(fs, upTarget); });
+$('#fFinal').addEventListener('change', async ev=>{
+  const f=ev.target.files[0]; ev.target.value=''; const vid=upTarget, v=videos[vid]; if(!f||!v) return;
+  if(f.size>20*1024*1024) return toast('Das fertige Video ist größer als 20 MB. Bitte vorher verkleinert exportieren.');
+  prog('Fertiges Video speichern','Lädt hoch…',0.3);
+  try{ urls['final-'+vid]=URL.createObjectURL(f); const m=await probe(urls['final-'+vid]);
+    if(assets){ if(v.finalId) assets.delete(v.finalId).catch(()=>{}); const up=await assets.upload(f); v.finalId=up.id; }
+    v.finalDur=m.dur; v.finalExt=f.type.includes('mp4')?'mp4':(f.name.split('.').pop()||'mp4'); save('videos',vid,true);
+  }catch(e){ toast(e.message||'Hochladen fehlgeschlagen'); }
+  closeDlg(); render();
+});
+
+document.addEventListener('dragover', ev=>{ if(view.name==='edit') ev.preventDefault(); });
+document.addEventListener('drop', ev=>{ if(view.name!=='edit'||!videos[view.id]) return; ev.preventDefault(); const fs=[...ev.dataTransfer.files].filter(f=>f.type.startsWith('video/')); if(fs.length) addFiles(fs, view.id); });
+
+// ---------- start ----------
+route();
+(async()=>{
+  const C=window.claude;
+  if(C?.use){
+    [db,assets,sample,dl]=await Promise.all(['db','assets','sample','downloads'].map(n=>C.use(n).catch(()=>null)));
+    if(sample){ try{ const l=await sample.limits(); imgLimit=l.images?Math.min(l.images.maxCount,12):0; }catch{} }
+  }
+  if(!db) { banner('Datenbank nicht verfügbar (nicht angemeldet?) – alles bleibt nur bis zum Schließen erhalten.'); loaded=true; }
+  else { listen('videos'); listen('clips'); }
+  if(!assets) banner(db?'Videos können hier nicht dauerhaft gespeichert werden (nur Bearbeiter dürfen hochladen).':'Datenbank und Videospeicher nicht verfügbar – alles bleibt nur bis zum Schließen erhalten.');
+  render();
+})();
+}
+</script>
+</body>
+</html>
