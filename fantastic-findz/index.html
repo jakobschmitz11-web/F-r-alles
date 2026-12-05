@@ -2,107 +2,148 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fantastic Findz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vintaestic Findz Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: schnell, laut, Werkstatt – ein Schneidetisch für einen Fundstück-Kanal.
-   IDEA: Flohmarkt-Preisschilder – jeder Rohclip ist ein Fundstück mit gelbem Anhänger und Nummer.
-   PICTURE: die Arbeitsfläche selbst – Videokarten, Clip-Reihe mit Schildern, fertiges Video.
-   COLOUR and TYPE: Korallrot als Band, Tinte, Schild-Gelb als Akzent; Archivo Black + Inter.
-   LAYOUT: rotes Kopfband mit Zahlen, darunter Tabs und die Arbeitsfläche, auf dem Handy eine Spalte. */
-:root{color-scheme:light dark;
---bg:light-dark(#fbfaf8,#131015);--card:light-dark(#ffffff,#1e1a21);--ink:light-dark(#17131a,#f3eff5);
---mute:light-dark(#6c6470,#a79fac);--line:light-dark(#e7e1e4,#332d37);--red:#ff4a3d;--redd:light-dark(#e23426,#ff6a5e);
---tag:#ffd84d;--tagink:#1b1500;--ok:light-dark(#0f7a4a,#4fd496);--warn:light-dark(#a35b00,#ffb454)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: ruhig, aufgeräumt, wie der ResellManager – helle Handy-App für zwei Leute, die schnell posten wollen.
+   IDEA: ein Studio-Ordner: vorne die offenen Entwürfe, hinten das Archiv als Wand aus Video-Postern.
+   PICTURE: große Entwurfskarten und Poster der fertigen Videos im 9:16-Format.
+   COLOUR and TYPE: ResellManager-Palette – Grau #F2F4F9, weiße Karten, Indigo #4F46E5 mit Violett-Verlauf; Manrope.
+   LAYOUT: schmale Spalte mit Bottom-Tabbar und zentralem Plus; ab 900px zweispaltig. */
+:root{
+  --bg:#F2F4F9;--surface:#FFFFFF;--surface-2:#F6F7FB;--ink:#0E1220;--ink-2:#4A5268;--ink-3:#7A8398;--line:#E2E6EE;
+  --accent:#4F46E5;--accent-soft:#ECEBFF;--good:#0A8F63;--good-soft:#E2F5EC;--bad:#D8344F;--bad-soft:#FDE8EC;--warn:#A8600A;--warn-soft:#FDF0D9;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 10px 28px -10px rgba(16,24,40,.14);
+  --font:'Manrope',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Archivo Black",Inter,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
-button,input,textarea,select{font:inherit;color:inherit}
-.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-header{background:var(--red);color:#fff}
-header .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
-.logo{font-family:"Archivo Black";font-size:clamp(34px,6vw,52px);line-height:1;letter-spacing:-.01em}
-.logo small{display:block;font:500 15px Inter;opacity:.9;margin-top:6px}
-.stats{display:flex;flex-wrap:wrap;gap:8px 28px}
-.stats div{font-size:13px;opacity:.92}.stats b{display:block;font:400 28px "Archivo Black";line-height:1.1}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:6px;align-items:center;padding:8px max(4vw,16px);overflow-x:auto}
-.tab{border:0;background:none;padding:10px 14px;border-radius:999px;font-weight:600;cursor:pointer;min-height:44px;white-space:nowrap;color:var(--mute)}
-.tab.on{background:var(--ink);color:var(--bg)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 16px;min-height:44px;font-weight:600;cursor:pointer;white-space:nowrap}
-.btn:hover{border-color:var(--ink)}
-.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
-.btn.ink{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.btn.big{font-size:18px;padding:14px 26px;border-radius:14px}
-.btn.sm{min-height:36px;padding:6px 10px;font-size:14px;border-radius:9px}
-.btn[disabled]{opacity:.45;cursor:not-allowed}
-:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.sp{flex:1}
-input[type=text],input[type=search],input[type=number],input[type=date],textarea,select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;width:100%}
-textarea{min-height:96px;resize:vertical}
-label.f{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:0 0 4px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
-.vc{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;text-align:left;padding:0}
-.vc:hover{border-color:var(--ink)}
-.th{aspect-ratio:16/10;background:#000 center/cover no-repeat;position:relative}
-.th .chip{position:absolute;left:10px;top:10px}
-.vc .bd{padding:12px 14px 14px;display:grid;gap:4px}
-.vc h3{font-size:19px}
-.meta{font-size:13px;color:var(--mute)}
-.chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--line);color:var(--ink)}
-.chip.open{background:var(--tag);color:var(--tagink)}.chip.done{background:var(--ok);color:#fff}.chip.arc{background:var(--ink);color:var(--bg)}
-.chip.used{background:var(--ok);color:#fff}.chip.work{background:var(--tag);color:var(--tagink)}.chip.free{background:var(--redd);color:#fff}
-.tags{color:var(--redd);font-size:13px;font-weight:600;overflow-wrap:anywhere}
-.empty{border:2px dashed var(--line);border-radius:18px;padding:40px 20px;text-align:center;color:var(--mute)}
-.empty h3{color:var(--ink);font-size:24px;margin-bottom:8px}
-.ed{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.45;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right));font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}
+svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1080px;margin:0 auto;padding-block:max(14px,env(safe-area-inset-top)) 130px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:6px 14px}
+.brand{display:flex;flex-direction:column}
+.brand b{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.brand span{color:var(--ink-3);font-size:13px;font-weight:600}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:16px}
+.h2{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.sec{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 2px 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:15px;transition:transform .12s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--accent);color:#fff;border-color:transparent}
+.btn.good{background:var(--good);color:#fff;border-color:transparent}
+.btn.ink{background:var(--ink);color:#fff;border-color:transparent}
+.btn.danger{background:var(--bad);color:#fff;border-color:transparent}
+.btn.ghost{background:var(--surface-2)}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px;border-radius:12px}
+.btn.xs{min-height:34px;padding:0 10px;font-size:13px;border-radius:10px}
+.btn.big{min-height:56px;font-size:17px;border-radius:16px}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.lnk{border:0;background:none;color:var(--accent);font-weight:700;font-size:14px;min-height:40px;padding:0 4px}
+.seg{display:flex;gap:4px;background:var(--surface-2);border:1px solid var(--line);padding:4px;border-radius:14px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:1 0 auto;min-height:40px;padding:0 12px;border:0;border-radius:10px;background:transparent;font-weight:700;font-size:14px;color:var(--ink-2);white-space:nowrap}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(16,24,40,.14)}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;background:color-mix(in srgb,var(--c,#5B6478) 14%,transparent);color:var(--c,#5B6478);white-space:nowrap}
+.badge.acc{--c:var(--accent)}.badge.good{--c:var(--good)}.badge.warn{--c:var(--warn)}.badge.bad{--c:var(--bad)}
+.badge.solid{background:var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field>label,.lbl{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+.in{width:100%;min-height:50px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);font-size:16px;outline:none}
+textarea.in{padding:12px 14px;line-height:1.5;resize:vertical;min-height:110px}
+.in:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.in.title{min-height:60px;font-size:22px;font-weight:800;background:var(--surface)}
+.in.sm{min-height:42px;font-size:15px;padding:0 10px;border-radius:11px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grow{flex:1}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hint{font-size:13px;color:var(--ink-3)}
+.empty{text-align:center;padding:30px 20px;color:var(--ink-2);border:1.5px dashed var(--line);border-radius:20px;background:var(--surface)}
+.empty .ic{width:36px;height:36px;color:var(--ink-3);margin-bottom:8px}
+.empty h3{font-size:17px;font-weight:800;color:var(--ink);margin-bottom:4px}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:14px}
+.check input{width:20px;height:20px;accent-color:var(--accent)}
+/* Übersicht */
+.cta{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px;border:0;border-radius:22px;background:linear-gradient(135deg,#4F46E5,#7C3AED);color:#fff;box-shadow:0 14px 30px -12px rgba(79,70,229,.6)}
+.cta b{font-size:19px;font-weight:800;display:block}.cta small{font-size:13px;opacity:.85}
+.cta .pl{width:48px;height:48px;border-radius:15px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex:none}
+.cta .pl .ic{width:28px;height:28px}
+.draftbar{display:flex;align-items:center;gap:10px;margin-top:10px;padding:12px 14px;border-radius:16px;background:var(--warn-soft);color:var(--warn);font-weight:700;font-size:14px}
+.drafts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px}
+.dcard{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:12px;cursor:pointer;text-align:left;width:100%}
+.dcard .ph{aspect-ratio:9/14;border-radius:14px;background:var(--surface-2) center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:var(--ink-3)}
+.dcard .bd{display:flex;flex-direction:column;gap:8px;padding:4px 2px}
+.dcard h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.25;overflow-wrap:anywhere}
+.dcard .acts{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.facts{display:flex;flex-wrap:wrap;gap:6px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:12px 14px}
+.kpi .k{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+.kpi .v{font-size:26px;font-weight:800;letter-spacing:-.02em}
+@media(max-width:420px){.kpi .k{font-size:10px}.kpi .v{font-size:22px}}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.strip .poster{flex:0 0 130px;scroll-snap-align:start}
+/* Archiv */
+.posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.poster{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#1d2233 center/cover no-repeat;border:0;padding:0;cursor:pointer;box-shadow:var(--shadow);text-align:left;color:#fff;display:block;width:100%}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,14,28,.85))}
+.poster .pt{position:absolute;left:10px;right:10px;bottom:10px;z-index:1}
+.poster .pt b{display:block;font-size:14px;font-weight:800;line-height:1.25;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.poster .pt span{font-size:12px;opacity:.8}
+.poster .tl{position:absolute;top:8px;left:8px;z-index:1}
+.poster .noth{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#7A8398}
+/* Editor & Detail */
+.ed{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
 @media(max-width:900px){.ed{grid-template-columns:minmax(0,1fr)}}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
-.panel h2{font-size:22px;margin-bottom:12px}
 .clips{display:grid;gap:12px}
-.cl{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;border:1px solid var(--line);border-radius:14px;padding:12px;position:relative;background:var(--bg)}
+.cl{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;border:1px solid var(--line);border-radius:18px;padding:12px;background:var(--surface-2);position:relative}
 .cl.off{opacity:.55}
-.cl .th{aspect-ratio:9/12;border-radius:10px;cursor:pointer}
-.cl .th::after{content:"";position:absolute;inset:auto auto 8px 8px;width:0;height:0;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;filter:drop-shadow(0 1px 2px #0008)}
-.pt{position:absolute;top:-8px;left:-8px;background:var(--tag);color:var(--tagink);font:400 15px "Archivo Black";padding:5px 10px 5px 18px;border-radius:4px 8px 8px 4px;transform:rotate(-6deg);box-shadow:0 2px 0 #0002;z-index:1}
-.pt::before{content:"";position:absolute;left:6px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--bg)}
-.cl .nm{font-weight:700;overflow-wrap:anywhere}
+.cl .ph{aspect-ratio:9/13;border-radius:12px;background:#1d2233 center/cover no-repeat;cursor:pointer;position:relative;border:0;padding:0}
+.cl .ph .ic{position:absolute;left:8px;bottom:8px;color:#fff;filter:drop-shadow(0 1px 2px #0009)}
+.num{position:absolute;top:-8px;left:-8px;min-width:30px;height:28px;padding:0 8px;border-radius:9px;background:var(--accent);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;z-index:1}
+.cl .nm{font-weight:800;overflow-wrap:anywhere}
 .io{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
-.io input{padding:7px 9px}
-@media(max-width:520px){.cl{grid-template-columns:88px minmax(0,1fr)}}
-.res video{width:100%;max-height:70vh;background:#000;border-radius:12px;display:block}
-.txt{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}
-.txt .row{justify-content:space-between}
-.txt p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.banner{background:var(--tag);color:var(--tagink);padding:10px max(4vw,16px);font-size:14px;font-weight:600}
-.dlg{position:fixed;inset:0;background:#0009;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}
-.dlg>div{background:var(--card);color:var(--ink);border-radius:18px;padding:20px;width:min(720px,100%);max-height:92vh;overflow:auto}
-.dlg h2{font-size:24px;margin-bottom:10px}
-.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:14px 0 6px}
-.bar i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
-.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:12px 0}
-.pick button{border:2px solid var(--line);border-radius:12px;padding:0;background:var(--bg);text-align:left;cursor:pointer;overflow:hidden}
-.pick button.on{border-color:var(--red)}
-.pick .th{aspect-ratio:9/11}.pick span{display:block;font-size:12px;padding:6px 8px;overflow-wrap:anywhere}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:30;font-weight:600;max-width:90vw;display:none}
-.hint{font-size:14px;color:var(--mute)}
-.lib .cl{grid-template-columns:96px minmax(0,1fr)}
+.player{width:100%;max-height:72vh;background:#000;border-radius:18px;display:block}
+.txt{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px}
+.txt p{margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.txt .tags{color:var(--accent);font-weight:700}
+.warnbox{background:var(--warn-soft);color:var(--warn);border-radius:14px;padding:11px 14px;font-weight:600;font-size:14px}
+.badbox{background:var(--bad-soft);color:var(--bad);border-radius:14px;padding:12px 14px;font-weight:600;font-size:14px;margin-top:12px}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.lib .cl{background:var(--surface);box-shadow:var(--shadow)}
+/* Tabbar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px max(10px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-bottom))}
+.tabbar .in2{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);align-items:end}
+.tb{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;justify-content:center;font-size:11px;font-weight:700;color:var(--ink-3)}
+.tb.on{color:var(--accent)}
+.tb.plus .pp{width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,#4F46E5,#7C3AED);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px -8px rgba(79,70,229,.7);margin-top:-22px}
+.tb.plus .pp .ic{width:28px;height:28px}
+/* Dialoge */
+.dlg{position:fixed;inset:0;background:rgba(10,14,28,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center;padding:12px}
+@media(min-width:700px){.dlg{align-items:center}}
+.dlg>div{background:var(--surface);border-radius:22px;padding:20px;width:min(720px,100%);max-height:90vh;overflow:auto}
+.dlg h2{font-size:20px;font-weight:800;margin-bottom:10px}
+.bar{height:10px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden;margin:14px 0 10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#4F46E5,#7C3AED);width:0;transition:width .3s}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:12px 0}
+.pick button{border:2px solid var(--line);border-radius:14px;padding:0;background:var(--surface-2);text-align:left;overflow:hidden}
+.pick button.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.pick .ph{aspect-ratio:9/11;background:#1d2233 center/cover no-repeat}
+.pick span{display:block;font-size:12px;padding:6px 8px;overflow-wrap:anywhere}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;z-index:30;font-weight:700;font-size:14px;max-width:90vw;display:none;box-shadow:var(--shadow)}
+#banner .warnbox{margin-bottom:12px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="band"><div class="wrap">
-  <div class="logo">Fantastic Findz<small>Video-Datenbank &amp; Schneidetisch</small></div>
-  <div class="stats" id="stats"></div>
-</div></header>
-<div id="banner"></div>
-<nav><div class="wrap" id="nav"></div></nav>
-<main class="band"><div class="wrap" id="app"><p class="hint">Lädt…</p></div></main>
+<div class="wrap"><div id="banner"></div><div id="app"><p class="hint">Lädt…</p></div></div>
+<nav class="tabbar" id="nav"></nav>
 <div id="dlg"></div>
 <div id="toast"></div>
 <input type="file" id="fRec" accept="video/*" capture="environment" hidden>
@@ -123,7 +164,7 @@ const FMT = {'9:16':[1080,1920],'16:9':[1920,1080],'1:1':[1080,1080]};
 let db=null, assets=null, sample=null, dl=null, imgLimit=0;
 let videos={}, clips={}, loaded=false;
 const urls={}, dirty={}, timers={}, chains={}, seqs={};
-let view={name:'list', tab:'offen', q:''}, libFilter='alle', libQ='', pendingRender=false, AC=null;
+let view={name:'home'}, libFilter='alle', libQ='', pendingRender=false, AC=null;
 
 // ---------- persistence ----------
 function save(col, id, now){
@@ -150,7 +191,7 @@ function listen(col){
     loaded = true; render();
   }, e => { clearTimeout(t); banner('Datenbank nicht erreichbar (' + e.code + '). Änderungen gehen beim Schließen verloren.'); render(); });
 }
-function banner(t){ $('#banner').innerHTML = t ? '<div class="banner">'+esc(t)+'</div>' : ''; }
+function banner(t){ $('#banner').innerHTML = t ? '<div class="warnbox">'+esc(t)+'</div>' : ''; }
 function toast(t){ const el=$('#toast'); el.textContent=t; el.style.display='block'; clearTimeout(toast.t); toast.t=setTimeout(()=>el.style.display='none', 4200); }
 
 // ---------- clip status ----------
@@ -330,9 +371,9 @@ async function planCut(v, withCut){
   if(!sample) throw new Error('Claude ist in dieser Ansicht nicht verfügbar.');
   const list=(v.entries||[]).map((e,i)=>{ const c=clips[e.clipId]||{}; return {key:e.k, nr:i+1, name:c.name, dauer:c.dur, notiz:c.note||'', sprechphasen:(c.speech||[]).slice(0,40), aktuell:{in:e.in,out:e.out,benutzen:e.use}}; });
   const imgs=[]; if(imgLimit) for(const e of (v.entries||[]).slice(0,imgLimit)){ const c=clips[e.clipId]; if(c?.thumb){ try{ imgs.push(await (await fetch(c.thumb)).blob()); }catch{} } }
-  const prompt=`Du bist Cutter und Social-Media-Texter für den Kanal "Fantastic Findz" (Fundstücke, Entdeckungen). Antworte auf Deutsch.
+  const prompt=`Du bist Cutter und Social-Media-Texter für den Vintage-Reselling-Kanal "Vintaestic Findz" (Vintage-Fundstücke, Flohmarkt, Resell). Antworte auf Deutsch.
 ${withCut?`AUFGABE 1 – Schnitt: Lege fest, welche Rohclips in welcher Reihenfolge ins Video kommen und welche Abschnitte (in/out in Sekunden) benutzt werden. Halte dich an die Schnitt-Notizen. Lass Clips weg, die laut Notizen misslungen sind (versprochen, doppelt, schlecht). Nutze die Sprechphasen, um Anfang/Ende ohne Stille zu setzen. Ein Clip darf mehrmals vorkommen (z. B. zwei Abschnitte). Optional kurze Text-Einblendung (max. 6 Wörter) pro Abschnitt, sonst "".
-`:''}AUFGABE ${withCut?2:1} – Texte: ein packender Titel (max. 70 Zeichen), eine kurze Beschreibung (2–3 Sätze), 5–10 passende Hashtags (immer mit #fantasticfindz). Bleib im Stil der bisherigen Videos.
+`:''}AUFGABE ${withCut?2:1} – Texte: ein packender Titel (max. 70 Zeichen), eine kurze Beschreibung (2–3 Sätze), 5–10 passende Hashtags (immer mit #vintaesticfindz). Bleib im Stil der bisherigen Videos.
 
 Titel des Projekts: ${v.title||'(noch keiner)'}
 Format: ${v.fmt}
@@ -343,7 +384,7 @@ Bisherige Videos des Kanals:
 ${archiveContext()}
 
 Antworte NUR mit JSON in genau dieser Form:
-{${withCut?'"schnitt":[{"key":"<key>","in":0.0,"out":5.2,"text":""}],':''}"titel":"...","beschreibung":"...","hashtags":["#fantasticfindz","#..."]}`;
+{${withCut?'"schnitt":[{"key":"<key>","in":0.0,"out":5.2,"text":""}],':''}"titel":"...","beschreibung":"...","hashtags":["#vintaesticfindz","#..."]}`;
   const opts={cache:false}; if(imgs.length) opts.images=imgs;
   const r=await sample.json(prompt, opts);
   if(!r || typeof r!=='object') throw new Error('Claude hat kein brauchbares Ergebnis geliefert.');
@@ -387,12 +428,13 @@ async function finish(vid){
       if(v.finalId) assets.delete(v.finalId).catch(()=>{});
       const up=await assets.upload(new File([blob],'final.'+extOf(blob),{type:blob.type})); v.finalId=up.id;
     } else if(assets) toast('Fertiges Video ist größer als 20 MB – bitte herunterladen, es wird nicht in der Datenbank gespeichert.');
-    v.finalExt=extOf(blob); v.finalDur=+(segDur(v)).toFixed(1);
+    v.finalExt=extOf(blob); v.finalDur=+(segDur(v)).toFixed(1); v.posted=false;
+    try{ v.finalThumb=(await probe(fu)).thumb; }catch{}
     if(sample && (!v.description || !(v.hashtags||[]).length)){ prog(null,'Texte schreiben…',0.96); try{ await planCut(v,false); }catch{} }
     v.status='fertig'; v.doneAt=Date.now(); save('videos',vid,true);
     closeDlg(); render();
     const free=freeClipsOf(vid);
-    if(free.length) toast(free.length+' Rohclip(s) wurden nicht verwendet und können unten gelöscht werden.');
+    if(free.length) toast(free.length+' Rohclip(s) wurden nicht verwendet und können gelöscht werden.');
   }catch(e){ closeDlg(); toast(e.code==='cancelled'||e.message==='Abgebrochen'?'Abgebrochen.':(e.message||'Fehler beim Schneiden')); }
 }
 const freeClipsOf = vid => [...new Set((videos[vid]?.entries||[]).map(e=>e.clipId))].filter(cid=>clips[cid] && clipState(cid).s==='free');
@@ -419,11 +461,11 @@ function ask(text, yes){ return new Promise(r=>{ dlg(`<h2>Sicher?</h2><p>${esc(t
 function player(vid, k){
   const v=videos[vid], e=v.entries.find(x=>x.k===k), c=clips[e?.clipId]; if(!c) return;
   dlg(`<h2>${esc(c.name)}</h2><video id="pv" controls playsinline style="width:100%;max-height:60vh;background:#000;border-radius:12px"></video>
-  <p class="hint">Spiel das Video ab, halte an der richtigen Stelle an und setze Start oder Ende.</p>
-  <div class="row"><button class="btn" id="setIn">Start hier setzen</button><button class="btn" id="setOut">Ende hier setzen</button><span class="sp"></span><button class="btn ink" data-act="close">Fertig</button></div>`, ()=>{
+  ${v.status==='fertig'?'':'<p class="hint" style="margin:8px 0">Spiel das Video ab, halte an der richtigen Stelle an und setze Start oder Ende.</p>'}
+  <div class="row">${v.status==='fertig'?'':'<button class="btn sm" id="setIn">Start hier setzen</button><button class="btn sm" id="setOut">Ende hier setzen</button>'}<span class="grow"></span><button class="btn ink" data-act="close">Fertig</button></div>`, ()=>{
     const pv=$('#pv'); pv.src=clipUrl(e.clipId); pv.addEventListener('loadedmetadata',()=>{ pv.currentTime=+e.in||0; },{once:true});
-    $('#setIn').onclick=()=>{ e.in=+pv.currentTime.toFixed(2); if(e.out<=e.in) e.out=c.dur; v.planned=false; save('videos',vid); toast('Start: '+fmtT(e.in)); pendingRender=true; };
-    $('#setOut').onclick=()=>{ e.out=+pv.currentTime.toFixed(2); if(e.out<=e.in) e.in=0; v.planned=false; save('videos',vid); toast('Ende: '+fmtT(e.out)); pendingRender=true; };
+    if($('#setIn')) $('#setIn').onclick=()=>{ e.in=+pv.currentTime.toFixed(2); if(e.out<=e.in) e.out=c.dur; v.planned=false; save('videos',vid); toast('Start: '+fmtT(e.in)); pendingRender=true; };
+    if($('#setOut')) $('#setOut').onclick=()=>{ e.out=+pv.currentTime.toFixed(2); if(e.out<=e.in) e.in=0; v.planned=false; save('videos',vid); toast('Ende: '+fmtT(e.out)); pendingRender=true; };
   });
 }
 async function preview(vid){
@@ -445,8 +487,8 @@ async function preview(vid){
 function archivePicker(vid){
   const sel=new Set(), have=new Set((videos[vid].entries||[]).map(e=>e.clipId));
   const list=Object.entries(clips).filter(([id])=>!have.has(id)).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
-  const draw=q=>list.filter(([,c])=>!q||(c.name+' '+(videos[c.fromVideo]?.title||'')).toLowerCase().includes(q)).map(([id,c])=>`<button data-c="${esc(id)}" class="${sel.has(id)?'on':''}"><div class="th" style="background-image:url('${esc(c.thumb)}')"></div><span><b>${esc(c.name)}</b><br>${esc(videos[c.fromVideo]?.title||'ohne Video')} · ${fmtT(c.dur)}</span></button>`).join('')||'<p class="hint">Keine weiteren Rohclips im Archiv.</p>';
-  dlg(`<h2>Aus dem Archiv holen</h2><p class="hint">Alle Rohclips aus alten und laufenden Videos. Tippe an, was ins neue Video soll.</p><input type="search" id="apQ" placeholder="Suchen nach Clip oder Video…"><div class="pick" id="apL">${draw('')}</div><div class="row"><button class="btn pri" id="apOk">Hinzufügen</button><button class="btn" data-act="close">Abbrechen</button></div>`, ()=>{
+  const draw=q=>list.filter(([,c])=>!q||(c.name+' '+(videos[c.fromVideo]?.title||'')).toLowerCase().includes(q)).map(([id,c])=>`<button data-c="${esc(id)}" class="${sel.has(id)?'on':''}"><div class="ph" style="background-image:url('${esc(c.thumb)}')"></div><span><b>${esc(c.name)}</b><br>${esc(videos[c.fromVideo]?.title||'ohne Video')} · ${fmtT(c.dur)}</span></button>`).join('')||'<p class="hint">Keine weiteren Rohclips im Archiv.</p>';
+  dlg(`<h2>Aus dem Archiv holen</h2><p class="hint">Alle Rohclips aus alten und laufenden Videos. Tippe an, was ins neue Video soll.</p><input class="in" type="search" id="apQ" placeholder="Suchen nach Clip oder Video…"><div class="pick" id="apL">${draw('')}</div><div class="row"><button class="btn pri" id="apOk">Hinzufügen</button><button class="btn" data-act="close">Abbrechen</button></div>`, ()=>{
     $('#apQ').oninput=ev=>{ $('#apL').innerHTML=draw(ev.target.value.toLowerCase()); };
     $('#apL').onclick=ev=>{ const b=ev.target.closest('[data-c]'); if(!b) return; const id=b.dataset.c; sel.has(id)?sel.delete(id):sel.add(id); b.classList.toggle('on'); };
     $('#apOk').onclick=()=>{ const v=videos[vid]; for(const id of sel){ const c=clips[id], sp=c.speech; v.entries.push({k:uid('e'),clipId:id,in:sp?Math.max(0,sp[0][0]-0.15):0,out:sp?Math.min(c.dur,sp[sp.length-1][1]+0.25):c.dur,text:'',use:true}); } v.planned=false; save('videos',vid); closeDlg(); render(); };
@@ -454,112 +496,176 @@ function archivePicker(vid){
 }
 
 // ---------- views ----------
-function stats(){
-  const vs=Object.values(videos), done=vs.filter(v=>v.status==='fertig').length, mb=Object.keys(clips).length;
-  $('#stats').innerHTML=`<div><b>${done}</b>fertige Videos</div><div><b>${vs.length-done}</b>offen</div><div><b>${mb}</b>Rohclips</div>`;
-}
+const IC={
+  plus:'<path d="M12 5v14M5 12h14"/>', home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  arch:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/>',
+  film:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4"/>',
+  back:'<path d="M15 18l-6-6 6-6"/>', play:'<path d="M7 4l13 8-13 8z" fill="currentColor"/>', cam:'<path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/>',
+  up:'<path d="M12 16V4M6 10l6-6 6 6M4 20h16"/>', edit:'<path d="M4 20h4L20 8l-4-4L4 16z"/>', check:'<path d="M5 12l5 5 9-10"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+  dl:'<path d="M12 4v12M6 10l6 6 6-6M4 20h16"/>', spark:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>'
+};
+const ic = n => '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>';
+const bg = u => u ? `background-image:url('${esc(u)}')` : '';
+const thumbOf = v => v.finalThumb || ((v.entries||[]).map(e=>clips[e.clipId]?.thumb).find(Boolean)) || '';
+const isDone = v => v.status==='fertig';
 function navHtml(){
-  const vs=Object.values(videos), o=vs.filter(v=>v.status!=='fertig').length;
-  const t=(id,l)=>`<button class="tab ${view.name==='list'&&view.tab===id||view.name===id?'on':''}" data-act="tab" data-t="${id}">${l}</button>`;
-  $('#nav').innerHTML=t('offen','Offen ('+o+')')+t('fertig','Fertig ('+(vs.length-o)+')')+t('bibliothek','Rohclip-Archiv');
+  const cur = view.name==='edit' ? (isDone(videos[view.id]||{})?'archiv':'home') : view.name;
+  const t=(id,l,i)=>`<button class="tb ${cur===id?'on':''}" data-act="tab" data-t="${id}">${ic(i)}${l}</button>`;
+  $('#nav').innerHTML='<div class="in2">'+t('home','Übersicht','home')+t('archiv','Archiv','arch')+`<button class="tb plus" data-act="new" aria-label="Neues Video"><span class="pp">${ic('plus')}</span></button>`+t('rohclips','Rohclips','film')+`<button class="tb" data-act="old">${ic('up')}Altes Video</button>`+'</div>';
 }
 function render(){
   const a=document.activeElement;
-  if(a && $('#app').contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && a.type!=='checkbox'){ pendingRender=true; stats(); navHtml(); return; }
-  pendingRender=false; stats(); navHtml();
-  if(view.name==='edit' && !videos[view.id] && !loaded) $('#app').innerHTML='<p class="hint">Lädt…</p>';
-  else if(view.name==='edit' && videos[view.id]) $('#app').innerHTML=editHtml(view.id);
-  else if(view.name==='bibliothek') $('#app').innerHTML=libHtml();
-  else { if(view.name==='edit') view={name:'list',tab:'offen',q:''}; $('#app').innerHTML=listHtml(); }
+  if(a && $('#app').contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && a.type!=='checkbox'){ pendingRender=true; navHtml(); return; }
+  pendingRender=false; navHtml();
+  let h;
+  if(view.name==='edit'){ const v=videos[view.id]; h = v ? (isDone(v)?detailHtml(view.id):editHtml(view.id)) : loaded ? homeHtml() : '<p class="hint">Lädt…</p>'; if(!v&&loaded) view={name:'home'}; }
+  else if(view.name==='archiv') h=archivHtml();
+  else if(view.name==='rohclips') h=libHtml();
+  else h=homeHtml();
+  $('#app').innerHTML=h;
 }
-function thumbOf(v){ const e=(v.entries||[]).find(e=>clips[e.clipId]?.thumb); return e?clips[e.clipId].thumb:''; }
-function listHtml(){
-  const q=view.q.toLowerCase();
-  const vs=Object.entries(videos).filter(([,v])=>(view.tab==='fertig')===(v.status==='fertig'))
+function homeHtml(){
+  const vs=Object.entries(videos);
+  const drafts=vs.filter(([,v])=>!isDone(v)).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+  const ready=vs.filter(([,v])=>isDone(v)&&!v.posted).sort((a,b)=>(b[1].doneAt||0)-(a[1].doneAt||0));
+  const posted=vs.filter(([,v])=>isDone(v)&&v.posted).sort((a,b)=>(b[1].doneAt||0)-(a[1].doneAt||0));
+  const dcard=([id,v])=>{ const n=(v.entries||[]).length, u=(v.entries||[]).filter(e=>e.use).length;
+    return `<div class="dcard" data-act="open" data-id="${esc(id)}" role="button" tabindex="0"><div class="ph" style="${bg(thumbOf(v))}">${thumbOf(v)?'':ic('film')}</div>
+    <div class="bd"><span class="badge warn" style="align-self:flex-start">Entwurf</span><h3>${esc(v.title||'Neues Video ohne Titel')}</h3>
+    <div class="facts"><span class="badge">${n} Rohclip${n===1?'':'s'}${n?' · '+u+' benutzt':''}</span><span class="badge ${v.notes?'good':''}">${v.notes?'Notizen da':'keine Notizen'}</span>${v.planned?'<span class="badge acc">Claude-Plan bereit</span>':''}</div>
+    <div class="hint">Angelegt ${fmtD(v.createdAt)}${n?' · Schnitt '+fmtT(segDur(v)):''}</div>
+    <div class="acts"><button class="btn sm pri" data-act="open" data-id="${esc(id)}">Weiter bearbeiten</button></div></div></div>`; };
+  const rcard=([id,v])=>`<div class="dcard" data-act="open" data-id="${esc(id)}" role="button" tabindex="0"><div class="ph" style="${bg(thumbOf(v))}">${thumbOf(v)?'':ic('film')}</div>
+    <div class="bd"><span class="badge acc" style="align-self:flex-start">Fertig · noch nicht gepostet</span><h3>${esc(v.title||'Ohne Titel')}</h3>
+    ${(v.hashtags||[]).length?`<div class="hint" style="color:var(--accent);font-weight:700;overflow-wrap:anywhere">${esc(v.hashtags.slice(0,5).join(' '))}</div>`:''}
+    <div class="acts"><button class="btn sm" data-act="open" data-id="${esc(id)}">Ansehen</button><button class="btn sm good" data-act="posted" data-id="${esc(id)}">${ic('check')}Gepostet</button></div></div></div>`;
+  return `<div class="top"><div class="brand"><b>Vintaestic Findz</b><span>Video-Studio</span></div></div>
+  <button class="cta" data-act="new"><span class="pl">${ic('plus')}</span><span><b>Neues Video starten</b><small>Rohclips drehen oder hochladen, Notizen dazu, fertig schneiden</small></span></button>
+  ${drafts.length?`<div class="draftbar">${ic('edit')}Du hast ${drafts.length} offene${drafts.length===1?'n Entwurf':' Entwürfe'}</div>`:''}
+  <div class="sec"><span class="h2">Offene Entwürfe · ${drafts.length}</span></div>
+  ${drafts.length?`<div class="drafts">${drafts.map(dcard).join('')}</div>`:`<div class="empty">${ic('film')}<h3>Keine offenen Entwürfe</h3><p>Starte ein neues Video – es bleibt hier, bis es fertig ist.</p></div>`}
+  ${ready.length?`<div class="sec"><span class="h2">Fertig, noch nicht gepostet · ${ready.length}</span></div><div class="drafts">${ready.map(rcard).join('')}</div>`:''}
+  <div class="sec"><span class="h2">Überblick</span></div>
+  <div class="kpis"><div class="kpi"><div class="k">Gepostet</div><div class="v">${posted.length}</div></div><div class="kpi"><div class="k">Entwürfe</div><div class="v">${drafts.length}</div></div><div class="kpi"><div class="k">Rohclips</div><div class="v">${Object.keys(clips).length}</div></div></div>
+  <div class="sec"><span class="h2">Zuletzt im Archiv</span><button class="lnk" data-act="tab" data-t="archiv">Alle ansehen</button></div>
+  ${posted.length||ready.length?`<div class="strip">${[...ready,...posted].slice(0,10).map(poster).join('')}</div>`:'<p class="hint">Fertige Videos erscheinen hier und im Archiv.</p>'}`;
+}
+function poster([id,v]){
+  const th=thumbOf(v);
+  return `<button class="poster" data-act="open" data-id="${esc(id)}" style="${bg(th)}">${th?'':`<span class="noth">${ic('film')}</span>`}
+  <span class="tl">${v.posted?'<span class="badge good solid">gepostet</span>':'<span class="badge acc solid">nicht gepostet</span>'}</span>
+  <span class="pt"><b>${esc(v.title||'Ohne Titel')}</b><span>${fmtD(v.doneAt)}${v.finalDur?' · '+fmtT(v.finalDur):''}</span></span></button>`;
+}
+function archivHtml(){
+  const q=view.q?.toLowerCase()||'', f=view.f||'alle';
+  const all=Object.entries(videos).filter(([,v])=>isDone(v));
+  const list=all.filter(([,v])=>f==='alle'||(f==='gepostet')===!!v.posted)
     .filter(([,v])=>!q||[v.title,v.description,(v.hashtags||[]).join(' '),v.notes].join(' ').toLowerCase().includes(q))
-    .sort((a,b)=>(b[1].doneAt||b[1].createdAt||0)-(a[1].doneAt||a[1].createdAt||0));
-  const cards=vs.map(([id,v])=>{ const th=thumbOf(v);
-    return `<button class="vc" data-act="open" data-id="${esc(id)}"><div class="th" style="${th?`background-image:url('${esc(th)}')`:''}">${v.status==='fertig'?(v.kind==='archiv'?'<span class="chip arc">Archiv</span>':'<span class="chip done">fertig</span>'):'<span class="chip open">offen</span>'}</div>
-    <div class="bd"><h3>${esc(v.title||'Ohne Titel')}</h3><div class="meta">${fmtD(v.doneAt||v.createdAt)} · ${(v.entries||[]).length} Rohclips${v.status==='fertig'&&v.finalDur?' · '+fmtT(v.finalDur):''}</div>${(v.hashtags||[]).length?`<div class="tags">${esc(v.hashtags.join(' '))}</div>`:''}</div></button>`; }).join('');
-  return `<div class="row" style="margin-bottom:18px"><input type="search" id="q" placeholder="Videos durchsuchen – Titel, Beschreibung, Hashtags…" value="${esc(view.q)}" style="flex:1 1 260px"><button class="btn pri" data-act="new">+ Neues Video</button><button class="btn" data-act="old">Altes Video eintragen</button></div>
-  ${cards?`<div class="grid">${cards}</div>`:`<div class="empty"><h3>${q?'Nichts gefunden':view.tab==='fertig'?'Noch keine fertigen Videos':'Kein offenes Video'}</h3><p>${view.tab==='fertig'?'Fertige Videos und eingetragene alte Videos landen hier – mit Titel, Beschreibung und Hashtags.':'Leg ein neues Video an, dreh oder lade Rohclips hoch und drück am Ende auf „Fertig“.'}</p><button class="btn pri" data-act="${view.tab==='fertig'?'old':'new'}">${view.tab==='fertig'?'Altes Video eintragen':'+ Neues Video'}</button></div>`}`;
+    .sort((a,b)=>(b[1].doneAt||0)-(a[1].doneAt||0));
+  const sb=(k,l,n)=>`<button class="${f===k?'on':''}" data-act="af" data-f="${k}">${l} <span class="hint">${n}</span></button>`;
+  return `<div class="top"><div class="brand"><b>Archiv</b><span>Alle fertigen Videos mit Rohvideos, Beschreibung und Hashtags</span></div><button class="btn sm" data-act="old">${ic('up')}Altes Video</button></div>
+  <div class="field" style="position:relative"><input class="in" type="search" id="q" placeholder="Titel, Beschreibung, Hashtag suchen…" value="${esc(view.q||'')}"></div>
+  <div class="seg" style="margin-bottom:14px">${sb('alle','Alle',all.length)}${sb('gepostet','Gepostet',all.filter(x=>x[1].posted).length)}${sb('offen','Nicht gepostet',all.filter(x=>!x[1].posted).length)}</div>
+  ${list.length?`<div class="posters">${list.map(poster).join('')}</div>`:`<div class="empty">${ic('arch')}<h3>${q?'Nichts gefunden':'Archiv ist noch leer'}</h3><p>Fertig geschnittene Videos landen automatisch hier. Alte Videos kannst du über „Altes Video“ nachtragen.</p></div>`}`;
 }
 function clipCard(vid, e, i){
   const c=clips[e.clipId]; if(!c) return '';
-  return `<div class="cl ${e.use?'':'off'}" data-k="${esc(e.k)}"><span class="pt">${i+1}</span>
-  <div class="th" data-act="play" style="background-image:url('${esc(c.thumb)}')" title="Abspielen &amp; Start/Ende setzen"></div>
-  <div><div class="row"><span class="nm">${esc(c.name)}</span><span class="meta">${fmtT(c.dur)}${c.speech?'':' · kein Ton erkannt'}</span><span class="sp"></span>
-  <label class="row" style="gap:6px;font-size:14px;font-weight:600"><input type="checkbox" data-e="use" ${e.use?'checked':''}> benutzen</label></div>
-  <div class="io"><div><label class="f">Start (Sek.)</label><input type="number" step="0.1" min="0" data-e="in" value="${esc(e.in)}"></div><div><label class="f">Ende (Sek.)</label><input type="number" step="0.1" min="0" data-e="out" value="${esc(e.out)}"></div></div>
-  <input type="text" data-e="text" placeholder="Text-Einblendung (optional)" value="${esc(e.text)}" style="margin-bottom:8px">
-  <input type="text" data-c="note" placeholder="Notiz zum Clip, z. B. „hier versprochen“" value="${esc(c.note)}">
-  <div class="row" style="margin-top:8px"><button class="btn sm" data-act="up" ${i?'':'disabled'} aria-label="Nach oben">Nach oben</button><button class="btn sm" data-act="down" aria-label="Nach unten">Nach unten</button><span class="sp"></span><button class="btn sm" data-act="rm">Entfernen</button></div></div></div>`;
+  return `<div class="cl ${e.use?'':'off'}" data-k="${esc(e.k)}"><span class="num">${i+1}</span>
+  <button class="ph" data-act="play" style="${bg(c.thumb)}" aria-label="Abspielen und Start/Ende setzen">${ic('play')}</button>
+  <div><div class="row" style="gap:8px"><span class="nm grow">${esc(c.name)}</span><span class="hint">${fmtT(c.dur)}</span></div>
+  <label class="check"><input type="checkbox" data-e="use" ${e.use?'checked':''}> Im Video benutzen</label>
+  <div class="io"><div><span class="lbl">Start (Sek.)</span><input class="in sm" type="number" step="0.1" min="0" data-e="in" value="${esc(e.in)}"></div><div><span class="lbl">Ende (Sek.)</span><input class="in sm" type="number" step="0.1" min="0" data-e="out" value="${esc(e.out)}"></div></div>
+  <input class="in sm" type="text" data-e="text" placeholder="Text-Einblendung (optional)" value="${esc(e.text)}" style="margin-bottom:8px">
+  <input class="in sm" type="text" data-c="note" placeholder="Notiz, z. B. „hier versprochen“" value="${esc(c.note)}">
+  <div class="row" style="margin-top:8px;gap:6px"><button class="btn xs" data-act="up" ${i?'':'disabled'}>Hoch</button><button class="btn xs" data-act="down">Runter</button><span class="grow"></span><button class="btn xs" data-act="rm">Entfernen</button></div></div></div>`;
 }
+const dateVal = t => { const d=new Date(t||Date.now()); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+const addBtns = () => `<div class="row" style="margin-bottom:14px"><button class="btn sm pri" data-act="rec">${ic('cam')}Video drehen</button><button class="btn sm" data-act="up-f">${ic('up')}Hochladen</button><button class="btn sm" data-act="arch">${ic('arch')}Aus Archiv</button></div>`;
 function editHtml(vid){
-  const v=videos[vid], done=v.status==='fertig', en=v.entries||[];
-  const fu=urls['final-'+vid]||(v.finalId?'/_blob/'+v.finalId:'');
-  const free=done?freeClipsOf(vid):[];
-  const txt=(lbl,f,val)=>`<div class="txt"><div class="row"><b>${lbl}</b><button class="btn sm" data-act="copy" data-f="${f}">Kopieren</button></div><p>${esc(val||'–')}</p></div>`;
-  return `<div class="row" style="margin-bottom:16px"><button class="btn" data-act="back">Zurück</button><span class="chip ${done?(v.kind==='archiv'?'arc':'done'):'open'}">${done?(v.kind==='archiv'?'Archiv':'fertig'):'offen'}</span><span class="sp"></span><button class="btn sm" data-act="delvid">Video löschen</button></div>
-  <input type="text" data-v="title" placeholder="Titel des Videos" value="${esc(v.title)}" style="font:400 clamp(24px,4vw,36px) 'Archivo Black',Inter;padding:12px 14px;margin-bottom:20px">
-  <div class="ed"><div class="panel"><div class="row" style="margin-bottom:12px"><h2 style="margin:0">Rohclips</h2><span class="meta">${en.filter(e=>e.use).length} benutzt · Schnitt ${fmtT(segDur(v))}</span></div>
-    <div class="row" style="margin-bottom:16px"><button class="btn pri" data-act="rec">Video drehen</button><button class="btn" data-act="up-f">Hochladen</button><button class="btn" data-act="arch">Aus Archiv holen</button></div>
-    <div class="clips">${en.map((e,i)=>clipCard(vid,e,i)).join('')||'<div class="empty"><h3>Noch keine Clips</h3><p>Dreh direkt mit der Handy-Kamera, lade Videos hoch oder hol alte Rohclips aus dem Archiv.</p></div>'}</div>
+  const v=videos[vid], en=v.entries||[];
+  return `<div class="top"><button class="btn sm" data-act="back">${ic('back')}Zurück</button><span class="badge warn">Entwurf</span><span class="grow"></span><button class="btn xs" data-act="delvid">Entwurf löschen</button></div>
+  <input class="in title" type="text" data-v="title" placeholder="Titel des Videos" value="${esc(v.title)}" style="margin-bottom:16px">
+  <div class="ed"><div class="card"><div class="row" style="margin-bottom:12px"><span class="h2 grow">Rohclips · ${en.filter(e=>e.use).length} benutzt</span><span class="hint">Schnitt ${fmtT(segDur(v))}</span></div>
+    ${addBtns()}
+    <div class="clips">${en.map((e,i)=>clipCard(vid,e,i)).join('')||`<div class="empty">${ic('cam')}<h3>Noch keine Clips</h3><p>Dreh direkt mit der Handy-Kamera, lade Videos hoch oder hol Rohclips aus dem Archiv.</p></div>`}</div>
   </div>
-  <div style="display:grid;gap:20px">
-  ${done?`<div class="panel res"><h2>Fertiges Video</h2>${fu?`<video controls playsinline src="${esc(fu)}"></video>`:'<p class="hint">Kein fertiges Video gespeichert.</p>'}
-    <div class="row" style="margin-top:10px">${fu&&dl?'<button class="btn ink" data-act="dl">Herunterladen</button>':''}<button class="btn" data-act="final-up">${fu?'Ersetzen':'Fertiges Video hochladen'}</button></div>
-    ${txt('Titel','title',v.title)}${txt('Beschreibung','description',v.description)}${txt('Hashtags','hashtags',(v.hashtags||[]).join(' '))}
-    <div class="row" style="margin-top:12px">${sample?'<button class="btn" data-act="gentext">Texte neu schreiben (Claude)</button>':''}<button class="btn" data-act="reopen">Wieder öffnen &amp; neu schneiden</button></div>
-    ${free.length?`<div class="txt" style="border-color:var(--redd)"><b>${free.length} unbenutzte Rohclips</b><p class="hint">Diese Clips kamen im fertigen Video nicht vor (z. B. versprochen). Verwendete Rohclips bleiben immer gespeichert.</p><button class="btn pri sm" data-act="delfree" style="margin-top:8px">Unbenutzte löschen</button></div>`:''}
-  </div>`:''}
-  <div class="panel"><h2>${done?'Notizen':'Schnitt-Notizen'}</h2>
-    <label class="f" for="nt">Wie soll geschnitten werden?</label>
-    <textarea id="nt" data-v="notes" placeholder="z. B. Mit dem Fund anfangen, Clip 3 ist versprochen, am Ende Preis zeigen, schnelle Schnitte…">${esc(v.notes)}</textarea>
-    <div class="io"><div><label class="f">Format</label><select data-v="fmt">${Object.keys(FMT).map(f=>`<option ${v.fmt===f?'selected':''}>${f}</option>`).join('')}</select></div>
-    <div><label class="f">${done?'Veröffentlicht am':'Angelegt am'}</label><input type="date" data-v="${done?'doneAt':'createdAt'}" value="${(()=>{const d=new Date((done?v.doneAt:v.createdAt)||Date.now());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})()}"></div></div>
-    <label class="row" style="gap:8px;margin:6px 0"><input type="checkbox" data-v="cutPauses" ${v.cutPauses?'checked':''}> Sprechpausen automatisch rausschneiden</label>
-    ${sample?`<label class="row" style="gap:8px;margin:6px 0"><input type="checkbox" data-v="autoPlan" ${v.autoPlan!==false?'checked':''}> Claude plant beim Fertigstellen Reihenfolge, Schnitt &amp; Texte</label>`:'<p class="hint">Claude ist hier nicht verfügbar – geschnitten wird nach deiner Reihenfolge, Texte trägst du selbst ein.</p>'}
-    ${done?'':`<div class="row" style="margin-top:14px">${sample?'<button class="btn" data-act="plan">Schnitt jetzt planen lassen</button>':''}<button class="btn" data-act="prev">Vorschau</button></div>
-    <button class="btn pri big" data-act="finish" style="width:100%;margin-top:14px" ${en.some(e=>e.use)?'':'disabled'}>Fertig – Video schneiden</button>
-    <p class="hint">Geschnitten wird direkt hier im Browser, in Echtzeit. Tab offen lassen.${v.planned?' Claude-Plan ist übernommen.':''}</p>`}
-    ${done?'':`<details style="margin-top:10px"><summary class="hint">Titel, Beschreibung &amp; Hashtags vorab</summary><label class="f" style="margin-top:8px">Beschreibung</label><textarea data-v="description">${esc(v.description)}</textarea><label class="f" style="margin-top:8px">Hashtags</label><input type="text" data-v="hashtags" value="${esc((v.hashtags||[]).join(' '))}"></details>`}
-    ${done?`<label class="f" style="margin-top:12px">Beschreibung bearbeiten</label><textarea data-v="description">${esc(v.description)}</textarea><label class="f" style="margin-top:8px">Hashtags bearbeiten</label><input type="text" data-v="hashtags" value="${esc((v.hashtags||[]).join(' '))}">`:''}
-  </div></div></div>`;
+  <div class="card"><span class="h2">Schnitt-Notizen</span>
+    <div class="field" style="margin-top:10px"><label for="nt">Wie soll geschnitten werden?</label><textarea class="in" id="nt" data-v="notes" placeholder="z. B. Mit dem Fund anfangen, Clip 3 ist versprochen, am Ende Preis zeigen, schnelle Schnitte…">${esc(v.notes)}</textarea></div>
+    <div class="grid2"><div class="field"><label>Format</label><select class="in" data-v="fmt">${Object.keys(FMT).map(f=>`<option ${v.fmt===f?'selected':''}>${f}</option>`).join('')}</select></div>
+    <div class="field"><label>Angelegt am</label><input class="in" type="date" data-v="createdAt" value="${dateVal(v.createdAt)}"></div></div>
+    <label class="check"><input type="checkbox" data-v="cutPauses" ${v.cutPauses?'checked':''}> Sprechpausen automatisch rausschneiden</label>
+    ${sample?`<label class="check"><input type="checkbox" data-v="autoPlan" ${v.autoPlan!==false?'checked':''}> Claude plant Reihenfolge, Schnitt &amp; Texte</label>`:'<p class="hint">Claude ist hier nicht verfügbar – geschnitten wird nach deiner Reihenfolge.</p>'}
+    <div class="row" style="margin-top:10px">${sample?`<button class="btn sm ghost" data-act="plan">${ic('spark')}Schnitt planen lassen</button>`:''}<button class="btn sm ghost" data-act="prev">${ic('play')}Vorschau</button></div>
+    <button class="btn big pri block" data-act="finish" style="margin-top:14px" ${en.some(e=>e.use)?'':'disabled'}>${ic('check')}Fertig – Video schneiden</button>
+    <p class="hint" style="margin-top:8px">Geschnitten wird hier im Browser, in Echtzeit – Tab offen lassen.${v.planned?' Claude-Plan ist übernommen.':''}</p>
+    <details style="margin-top:12px"><summary class="hint" style="cursor:pointer;font-weight:700">Beschreibung &amp; Hashtags vorab</summary>
+    <div class="field" style="margin-top:10px"><label>Beschreibung</label><textarea class="in" data-v="description">${esc(v.description)}</textarea></div>
+    <div class="field"><label>Hashtags</label><input class="in" type="text" data-v="hashtags" value="${esc((v.hashtags||[]).join(' '))}"></div></details>
+  </div></div>`;
+}
+function detailHtml(vid){
+  const v=videos[vid], en=v.entries||[], fu=urls['final-'+vid]||(v.finalId?'/_blob/'+v.finalId:'');
+  const free=freeClipsOf(vid);
+  const txt=(lbl,f,val,cls)=>`<div class="txt"><div class="row"><span class="lbl grow">${lbl}</span><button class="btn xs" data-act="copy" data-f="${f}">${ic('copy')}Kopieren</button></div><p class="${cls||''}">${esc(val||'–')}</p></div>`;
+  return `<div class="top"><button class="btn sm" data-act="back">${ic('back')}Archiv</button>${v.posted?'<span class="badge good">gepostet</span>':'<span class="badge acc">nicht gepostet</span>'}${v.kind==='archiv'?'<span class="badge">nachgetragen</span>':''}<span class="grow"></span><button class="btn xs" data-act="delvid">Löschen</button></div>
+  <div class="ed"><div class="card" style="padding:12px">${fu?`<video class="player" controls playsinline src="${esc(fu)}" ${v.finalThumb?`poster="${esc(v.finalThumb)}"`:''}></video>`:`<div class="empty" style="border-style:dashed">${ic('film')}<h3>Kein fertiges Video gespeichert</h3><p>Lade das fertige Video hoch, damit es im Archiv bleibt.</p></div>`}
+    <div class="row" style="margin-top:10px">${fu&&dl?`<button class="btn sm ink" data-act="dl">${ic('dl')}Herunterladen</button>`:''}<button class="btn sm" data-act="final-up">${ic('up')}${fu?'Video ersetzen':'Fertiges Video hochladen'}</button></div></div>
+  <div class="card"><h1 style="font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2;overflow-wrap:anywhere">${esc(v.title||'Ohne Titel')}</h1>
+    <p class="hint" style="margin-top:4px">${fmtD(v.doneAt)}${v.finalDur?' · '+fmtT(v.finalDur):''} · ${en.filter(e=>e.use).length} Rohvideos verwendet</p>
+    ${txt('Titel','title',v.title)}${txt('Beschreibung','description',v.description)}${txt('Hashtags','hashtags',(v.hashtags||[]).join(' '),'tags')}
+    <div class="row" style="margin-top:12px">${v.posted?`<button class="btn sm" data-act="posted" data-id="${esc(vid)}">Als nicht gepostet markieren</button>`:`<button class="btn sm good" data-act="posted" data-id="${esc(vid)}">${ic('check')}Als gepostet markieren</button>`}${sample?`<button class="btn sm ghost" data-act="gentext">${ic('spark')}Texte neu</button>`:''}${v.kind!=='archiv'?'<button class="btn sm ghost" data-act="reopen">Neu schneiden</button>':''}</div>
+    <details style="margin-top:12px" ${!v.title&&!v.description?'open':''}><summary class="hint" style="cursor:pointer;font-weight:700">Titel, Texte &amp; Datum bearbeiten</summary>
+      <div class="field" style="margin-top:10px"><label>Titel</label><input class="in" type="text" data-v="title" value="${esc(v.title)}"></div>
+      <div class="field"><label>Beschreibung</label><textarea class="in" data-v="description">${esc(v.description)}</textarea></div>
+      <div class="field"><label>Hashtags</label><input class="in" type="text" data-v="hashtags" value="${esc((v.hashtags||[]).join(' '))}"></div>
+      <div class="field"><label>Veröffentlicht am</label><input class="in" type="date" data-v="doneAt" value="${dateVal(v.doneAt)}"></div>
+      <div class="field"><label>Notizen</label><textarea class="in" data-v="notes">${esc(v.notes)}</textarea></div></details>
+  </div></div>
+  <div class="sec"><span class="h2">Rohvideos · ${en.length}</span></div>
+  <div class="card">${addBtns()}
+    <div class="lib">${en.map((e,i)=>{ const c=clips[e.clipId]; if(!c) return ''; return `<div class="cl ${e.use?'':'off'}" data-k="${esc(e.k)}"><span class="num">${i+1}</span><button class="ph" data-act="play" style="${bg(c.thumb)}" aria-label="Abspielen">${ic('play')}</button>
+      <div><div class="nm">${esc(c.name)}</div><div class="hint">${fmtT(c.dur)} · Abschnitt ${fmtT(e.in)}–${fmtT(e.out)}</div>
+      <div style="margin-top:6px">${e.use?'<span class="badge good">im Video – bleibt gespeichert</span>':'<span class="badge bad">nicht verwendet</span>'}</div>${c.note?`<p class="hint" style="margin-top:6px">${esc(c.note)}</p>`:''}</div></div>`; }).join('')||'<p class="hint">Keine Rohvideos gespeichert.</p>'}</div>
+    ${free.length?`<div class="badbox">${free.length} Rohvideo${free.length>1?'s wurden':' wurde'} nicht verwendet (z. B. versprochen) und ${free.length>1?'können':'kann'} gelöscht werden. Verwendete Rohvideos und das fertige Video bleiben immer gespeichert.<div style="margin-top:8px"><button class="btn sm danger" data-act="delfree">Unbenutzte löschen</button></div></div>`:''}
+  </div>`;
 }
 function libHtml(){
   const q=libQ.toLowerCase();
   const all=Object.entries(clips).map(([id,c])=>[id,c,clipState(id)]).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
   const list=all.filter(([,c,s])=>(libFilter==='alle'||s.s===libFilter)&&(!q||(c.name+' '+(c.note||'')).toLowerCase().includes(q)));
   const nFree=all.filter(x=>x[2].s==='free').length;
-  const f=(k,l)=>`<button class="tab ${libFilter===k?'on':''}" data-act="lf" data-f="${k}">${l}</button>`;
-  return `<div class="row" style="margin-bottom:12px"><h2 style="font-size:30px">Rohclip-Archiv</h2><span class="sp"></span>${nFree?`<button class="btn pri" data-act="delallfree">Alle ${nFree} unbenutzten löschen</button>`:''}</div>
-  <p class="hint">Rohclips, die in einem fertigen Video vorkommen, bleiben immer erhalten. Unbenutzte (z. B. versprochen) kannst du löschen. Jedes neue Video kann über „Aus Archiv holen“ auf alle Clips zugreifen.</p>
-  <div class="row" style="margin:12px 0">${f('alle','Alle')}${f('used','Verwendet')}${f('work','In Arbeit')}${f('free','Unbenutzt')}<input type="search" id="lq" placeholder="Clip suchen…" value="${esc(libQ)}" style="flex:1 1 200px"></div>
-  <div class="grid lib">${list.map(([id,c,s])=>`<div class="cl"><div class="th" style="background-image:url('${esc(c.thumb)}')"></div><div><div class="nm">${esc(c.name)}</div><div class="meta">${fmtT(c.dur)} · ${fmtD(c.createdAt)}</div><span class="chip ${s.s}">${STL[s.s]}</span><div class="meta" style="margin-top:4px">${s.inV.map(x=>esc(videos[x]?.title||'Ohne Titel')).join(', ')||'in keinem Video'}</div>${s.s==='free'?`<button class="btn sm" data-act="delclip" data-id="${esc(id)}" style="margin-top:6px">Löschen</button>`:''}</div></div>`).join('')||'<div class="empty"><h3>Keine Rohclips</h3><p>Clips erscheinen hier, sobald du in einem Video welche drehst oder hochlädst.</p></div>'}</div>`;
+  const sb=(k,l)=>`<button class="${libFilter===k?'on':''}" data-act="lf" data-f="${k}">${l} <span class="hint">${k==='alle'?all.length:all.filter(x=>x[2].s===k).length}</span></button>`;
+  const B={used:'good',work:'warn',free:'bad'};
+  return `<div class="top"><div class="brand"><b>Rohclips</b><span>Alle Rohvideos – jedes neue Video kann darauf zugreifen</span></div>${nFree?`<button class="btn sm danger" data-act="delallfree">${nFree} unbenutzte löschen</button>`:''}</div>
+  <div class="field"><input class="in" type="search" id="lq" placeholder="Clip suchen…" value="${esc(libQ)}"></div>
+  <div class="seg" style="margin-bottom:14px">${sb('alle','Alle')}${sb('used','Verwendet')}${sb('work','In Arbeit')}${sb('free','Unbenutzt')}</div>
+  ${list.length?`<div class="lib">${list.map(([id,c,s])=>`<div class="cl"><div class="ph" style="${bg(c.thumb)}"></div><div><div class="nm">${esc(c.name)}</div><div class="hint">${fmtT(c.dur)} · ${fmtD(c.createdAt)}</div><div style="margin:6px 0"><span class="badge ${B[s.s]}">${STL[s.s]}</span></div><div class="hint">${s.inV.map(x=>esc(videos[x]?.title||'Ohne Titel')).join(', ')||'in keinem Video'}</div>${s.s==='free'?`<button class="btn xs" data-act="delclip" data-id="${esc(id)}" style="margin-top:8px">Löschen</button>`:''}</div></div>`).join('')}</div>`:`<div class="empty">${ic('film')}<h3>Keine Rohclips</h3><p>Clips erscheinen hier, sobald du in einem Video welche drehst oder hochlädst.</p></div>`}`;
 }
 
 // ---------- events ----------
-function go(v){ view=v; location.hash = v.name==='edit' ? 'video-'+v.id : v.name==='bibliothek' ? 'bibliothek' : v.tab==='fertig' ? 'fertig' : ''; render(); window.scrollTo(0,0); }
-function route(){ const h=location.hash.slice(1); if(h.startsWith('video-')) view={name:'edit',id:h.slice(6)}; else if(h==='bibliothek') view={name:'bibliothek'}; else view={name:'list',tab:h==='fertig'?'fertig':'offen',q:''}; render(); }
+function go(v){ view=v; location.hash = v.name==='edit' ? 'video-'+v.id : v.name==='home' ? '' : v.name; render(); window.scrollTo(0,0); }
+function route(){ const h=location.hash.slice(1); if(h.startsWith('video-')) view={name:'edit',id:h.slice(6)}; else if(h==='archiv'||h==='rohclips') view={name:h,q:'',f:'alle'}; else view={name:'home'}; render(); }
 window.addEventListener('hashchange', route);
 function newVideo(old){
   const id=uid('v');
-  videos[id]={title:'', status:old?'fertig':'offen', kind:old?'archiv':'projekt', fmt:'9:16', notes:'', entries:[], cutPauses:true, autoPlan:true, description:'', hashtags:[], finalId:'', createdAt:Date.now(), doneAt:old?Date.now():0, planned:false};
+  videos[id]={title:'', status:old?'fertig':'offen', kind:old?'archiv':'projekt', fmt:'9:16', notes:'', entries:[], cutPauses:true, autoPlan:true, description:'', hashtags:[], finalId:'', finalThumb:'', createdAt:Date.now(), doneAt:old?Date.now():0, planned:false, posted:!!old};
   save('videos',id,true); go({name:'edit',id});
 }
 let upTarget=null;
+document.addEventListener('keydown', ev=>{ if((ev.key==='Enter'||ev.key===' ') && ev.target.matches('[role=button][data-act]')){ ev.preventDefault(); ev.target.click(); } });
 document.addEventListener('click', async ev=>{
   const b=ev.target.closest('[data-act]'); if(!b) return;
   const act=b.dataset.act, vid=view.id, v=videos[vid], card=b.closest('[data-k]'), k=card?.dataset.k;
   const ei=v&&k?v.entries.findIndex(e=>e.k===k):-1;
   switch(act){
     case 'close': closeDlg(); if(pendingRender) render(); break;
-    case 'tab': { const t=b.dataset.t; go(t==='bibliothek'?{name:'bibliothek'}:{name:'list',tab:t,q:''}); break; }
+    case 'tab': go({name:b.dataset.t,q:'',f:'alle'}); break;
     case 'new': newVideo(false); break;
-    case 'old': newVideo(true); toast('Trag Titel, Beschreibung und Hashtags ein und lade das fertige Video und die Rohclips hoch.'); break;
-    case 'open': go({name:'edit',id:b.dataset.id}); break;
-    case 'back': go({name:'list',tab:v?.status==='fertig'?'fertig':'offen',q:''}); break;
+    case 'old': newVideo(true); toast('Lade das fertige Video und die Rohvideos hoch und trag Titel, Beschreibung und Hashtags ein.'); break;
+    case 'open': ev.stopPropagation(); go({name:'edit',id:b.dataset.id}); break;
+    case 'back': go({name:isDone(v||{})?'archiv':'home',q:'',f:'alle'}); break;
+    case 'posted': { ev.stopPropagation(); const x=videos[b.dataset.id]; if(!x) break; x.posted=!x.posted; if(x.posted) x.postedAt=Date.now(); save('videos',b.dataset.id,true); render(); toast(x.posted?'Als gepostet markiert.':'Als nicht gepostet markiert.'); break; }
     case 'rec': upTarget=vid; $('#fRec').click(); break;
     case 'up-f': upTarget=vid; $('#fUp').click(); break;
     case 'final-up': upTarget=vid; $('#fFinal').click(); break;
@@ -567,29 +673,30 @@ document.addEventListener('click', async ev=>{
     case 'play': player(vid,k); break;
     case 'up': if(ei>0){ [v.entries[ei-1],v.entries[ei]]=[v.entries[ei],v.entries[ei-1]]; v.planned=false; save('videos',vid); render(); } break;
     case 'down': if(ei>=0&&ei<v.entries.length-1){ [v.entries[ei+1],v.entries[ei]]=[v.entries[ei],v.entries[ei+1]]; v.planned=false; save('videos',vid); render(); } break;
-    case 'rm': if(ei>=0){ v.entries.splice(ei,1); v.planned=false; save('videos',vid); render(); toast('Aus dem Video entfernt – der Clip bleibt im Archiv.'); } break;
+    case 'rm': if(ei>=0){ v.entries.splice(ei,1); v.planned=false; save('videos',vid); render(); toast('Aus dem Video entfernt – der Clip bleibt bei den Rohclips.'); } break;
     case 'prev': preview(vid); break;
-    case 'plan': b.disabled=true; b.textContent='Claude denkt nach…'; try{ await planCut(v,true); save('videos',vid,true); toast('Schnittplan übernommen – prüfe Reihenfolge und Abschnitte.'); }catch(e){ toast(claudeErr(e)); } render(); break;
+    case 'plan': b.disabled=true; b.textContent='Claude denkt nach…'; try{ await planCut(v,true); save('videos',vid,true); toast('Schnittplan übernommen – prüf Reihenfolge und Abschnitte.'); }catch(e){ toast(claudeErr(e)); } render(); break;
     case 'gentext': b.disabled=true; b.textContent='Claude schreibt…'; try{ await planCut(v,false); save('videos',vid,true); }catch(e){ toast(claudeErr(e)); } render(); break;
     case 'finish': finish(vid); break;
-    case 'reopen': v.status='offen'; v.planned=false; save('videos',vid,true); render(); break;
+    case 'reopen': v.status='offen'; v.planned=false; save('videos',vid,true); render(); toast('Wieder als Entwurf geöffnet. Das alte fertige Video bleibt, bis du neu schneidest.'); break;
     case 'delvid': {
-      if(!await ask('„'+(v.title||'Ohne Titel')+'“ löschen? Die Rohclips bleiben im Archiv; danach unbenutzte kannst du dort löschen.','Video löschen')) return;
-      if(assets&&v.finalId) assets.delete(v.finalId).catch(()=>{}); await remove('videos',vid); go({name:'list',tab:'offen',q:''}); break; }
-    case 'delfree': { const ids=freeClipsOf(vid); if(await ask(ids.length+' unbenutzte Rohclips endgültig löschen?','Löschen')) deleteClips(ids); break; }
+      if(!await ask('„'+(v.title||'Ohne Titel')+'“ löschen? Das fertige Video wird gelöscht, die Rohclips bleiben bei den Rohclips.','Löschen')) return;
+      if(assets&&v.finalId) assets.delete(v.finalId).catch(()=>{}); await remove('videos',vid); go({name:'home'}); break; }
+    case 'delfree': { const ids=freeClipsOf(vid); if(await ask(ids.length+' unbenutzte Rohvideos endgültig löschen?','Löschen')) deleteClips(ids); break; }
     case 'delclip': if(await ask('Diesen Rohclip endgültig löschen?','Löschen')) deleteClips([b.dataset.id]); break;
     case 'delallfree': { const ids=Object.keys(clips).filter(id=>clipState(id).s==='free'); if(await ask(ids.length+' unbenutzte Rohclips aus allen Videos endgültig löschen?','Alle löschen')) deleteClips(ids); break; }
     case 'lf': libFilter=b.dataset.f; render(); break;
+    case 'af': view.f=b.dataset.f; render(); break;
     case 'copy': { const f=b.dataset.f, t=f==='hashtags'?(v.hashtags||[]).join(' '):(v[f]||''); try{ await navigator.clipboard.writeText(t); toast('Kopiert.'); }catch{ toast('Kopieren ging nicht – bitte Text markieren.'); } break; }
     case 'dl': try{
-        let blob; const lu=urls['final-'+vid]; blob=await (await fetch(lu||'/_blob/'+v.finalId)).blob();
-        await dl.save({filename:(v.title||'fantastic-findz').replace(/[^\wäöüÄÖÜß -]+/g,'').trim().slice(0,60)+'.'+(v.finalExt||extOf(blob)), data:blob});
+        const blob=await (await fetch(urls['final-'+vid]||'/_blob/'+v.finalId)).blob();
+        await dl.save({filename:(v.title||'vintaestic-findz').replace(/[^\wäöüÄÖÜß -]+/g,'').trim().slice(0,60)+'.'+(v.finalExt||extOf(blob)), data:blob});
       }catch(e){ toast('Download abgebrochen.'); } break;
   }
 });
 document.addEventListener('input', ev=>{
   const t=ev.target;
-  if(t.id==='q'){ view.q=t.value; const p=t.selectionStart; $('#app').innerHTML=listHtml(); const n=$('#q'); n.focus(); n.setSelectionRange(p,p); return; }
+  if(t.id==='q'){ view.q=t.value; const p=t.selectionStart; $('#app').innerHTML=archivHtml(); const n=$('#q'); n.focus(); n.setSelectionRange(p,p); return; }
   if(t.id==='lq'){ libQ=t.value; const p=t.selectionStart; $('#app').innerHTML=libHtml(); const n=$('#lq'); n.focus(); n.setSelectionRange(p,p); return; }
   const v=videos[view.id]; if(!v) return;
   if(t.dataset.v){
@@ -615,15 +722,14 @@ document.addEventListener('focusout', ()=>setTimeout(()=>{ if(pendingRender && !
 for(const id of ['fRec','fUp']) $('#'+id).addEventListener('change', ev=>{ const fs=[...ev.target.files]; ev.target.value=''; if(fs.length&&videos[upTarget]) addFiles(fs, upTarget); });
 $('#fFinal').addEventListener('change', async ev=>{
   const f=ev.target.files[0]; ev.target.value=''; const vid=upTarget, v=videos[vid]; if(!f||!v) return;
-  if(f.size>20*1024*1024) return toast('Das fertige Video ist größer als 20 MB. Bitte vorher verkleinert exportieren.');
+  if(f.size>20*1024*1024) return toast('Das fertige Video ist größer als 20 MB. Bitte kleiner exportieren.');
   prog('Fertiges Video speichern','Lädt hoch…',0.3);
   try{ urls['final-'+vid]=URL.createObjectURL(f); const m=await probe(urls['final-'+vid]);
     if(assets){ if(v.finalId) assets.delete(v.finalId).catch(()=>{}); const up=await assets.upload(f); v.finalId=up.id; }
-    v.finalDur=m.dur; v.finalExt=f.type.includes('mp4')?'mp4':(f.name.split('.').pop()||'mp4'); save('videos',vid,true);
+    v.finalDur=m.dur; v.finalThumb=m.thumb; v.finalExt=f.type.includes('mp4')?'mp4':(f.name.split('.').pop()||'mp4'); save('videos',vid,true);
   }catch(e){ toast(e.message||'Hochladen fehlgeschlagen'); }
   closeDlg(); render();
 });
-
 document.addEventListener('dragover', ev=>{ if(view.name==='edit') ev.preventDefault(); });
 document.addEventListener('drop', ev=>{ if(view.name!=='edit'||!videos[view.id]) return; ev.preventDefault(); const fs=[...ev.dataTransfer.files].filter(f=>f.type.startsWith('video/')); if(fs.length) addFiles(fs, view.id); });
 
@@ -635,7 +741,7 @@ route();
     [db,assets,sample,dl]=await Promise.all(['db','assets','sample','downloads'].map(n=>C.use(n).catch(()=>null)));
     if(sample){ try{ const l=await sample.limits(); imgLimit=l.images?Math.min(l.images.maxCount,12):0; }catch{} }
   }
-  if(!db) { banner('Datenbank nicht verfügbar (nicht angemeldet?) – alles bleibt nur bis zum Schließen erhalten.'); loaded=true; }
+  if(!db){ banner('Datenbank nicht verfügbar (nicht angemeldet?) – alles bleibt nur bis zum Schließen erhalten.'); loaded=true; }
   else { listen('videos'); listen('clips'); }
   if(!assets) banner(db?'Videos können hier nicht dauerhaft gespeichert werden (nur Bearbeiter dürfen hochladen).':'Datenbank und Videospeicher nicht verfügbar – alles bleibt nur bis zum Schließen erhalten.');
   render();
